@@ -17,6 +17,10 @@ This repository contains the analysis code, the power simulations, and the resul
 | | `study1_power.R` | Power simulation (5,000 simulated studies per setting) |
 | | `study1_power_results.csv` | Results of the power simulation, read by the report |
 | | `study1_results*.csv` | Results of the analysis (main, sensitivity, exploratory) |
+| `study_1/tables/` | `table1_design.md` | Table 1, the design table (questions, hypotheses, sampling, analyses, interpretations) |
+| | `table2_deviations.md` | Table 2, the deviations from Hurst and Sintov (2022, Study 2) |
+| `study_1/figures/` | `figure_flow.png` | Figure 1, the order of the survey steps in the four conditions |
+| | `figure_flow.R` | The R script that draws Figure 1 |
 | `study_2/reanalysis/` | | Reanalysis of the original data of Hurst and Sintov (2022, Study 2) |
 | `study_2/power_analysis/` | | Power simulation for Study 2 |
 | `study_2/preregistered_analysis/` | | Preregistered analysis for Study 2, tested on simulated data |
