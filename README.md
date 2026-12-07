@@ -8,8 +8,9 @@ This repository contains the analysis code, the power simulation, and the result
 
 | Folder | File | What it contains |
 |---|---|---|
-| `study_1/` | `study1_analysis.qmd` | Analysis report (Quarto). Runs on simulated data until a data file is set |
-| | `study1_analysis.html` | The rendered report, readable in any browser |
+| `study_1/` | **`study1_analysis.md`** | **The rendered report, readable on GitHub** (figures in `study1_analysis_files/`) |
+| | `study1_analysis.qmd` | The report source (Quarto). Runs on simulated data until a data file is set |
+| | `study1_analysis.html` | The rendered report as one web page, to download and open in a browser |
 | | `study1_analysis.R` | The same analysis as a plain R script, extracted from the report |
 | | `study1_power.R` | Power simulation (5,000 simulated studies per setting) |
 | | `study1_power_results.csv` | Results of the power simulation, read by the report |
@@ -23,14 +24,14 @@ This repository contains the analysis code, the power simulation, and the result
 
 ## Viewing the Results
 
-Open `study_1/study1_analysis.html` in a browser. It contains the text, the code, the tables, and the figures.
+Open [`study_1/study1_analysis.md`](study_1/study1_analysis.md) on GitHub. It shows the text, the tables, and the figures. The code is in the `.qmd` and `.R` files. The `.html` version also shows the code. Download it and open it in a browser.
 
 ## Running the Code
 
 The analyses run in R (version 4.5 or later).
 
 1. Install the R packages `ggplot2`, `knitr`, and `rmarkdown`. The reanalysis also needs `effectsize`.
-2. **Study 1.** Open `study_1/study1_analysis.qmd` in RStudio and click **Render**. The report reads the saved power results and renders in a few seconds. To rerun the power simulation, run `study1_power.R` first (about one minute).
+2. **Study 1.** Open `study_1/study1_analysis.qmd` in RStudio and click **Render** for the `.html` version. For the GitHub version, run `quarto render study1_analysis.qmd --to gfm` in the `study_1` folder. The report reads the saved power results and renders in a few seconds. To rerun the power simulation, run `study1_power.R` first (about one minute).
 3. **Reanalysis.** The reanalysis uses PROCESS for R (Hayes). Download it from https://www.processmacro.org. PROCESS is not included here, because its license does not allow redistribution.
 
 ## Original Study
