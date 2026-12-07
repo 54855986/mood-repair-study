@@ -1,7 +1,6 @@
 # =============================================================================
 # Study 1: power analysis, extracted from study1_power.qmd with knitr::purl().
-# The .qmd is the master file. Edit the .qmd, then extract this script again.
-# Render the report: open study1_power.qmd in RStudio and click Render.
+# The .qmd is the master file. Edit the .qmd, then run render_study1.R.
 # Run this script alone: Rscript study1_power.R (from any folder). It reuses
 # study1_power_results.csv unless rerun <- TRUE (about one minute).
 # =============================================================================

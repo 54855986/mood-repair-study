@@ -1,5 +1,17 @@
 # =============================================================================
 # Study 1: analysis script, extracted from study1_analysis.qmd with knitr::purl().
+# The .qmd is the master file. Edit the .qmd, then run render_study1.R.
+# Run this script alone: Rscript study1_analysis.R (from any folder)
+# =============================================================================
+
+# =============================================================================
+# Study 1: analysis script, extracted from study1_analysis.qmd with knitr::purl().
+# The .qmd is the master file. Edit the .qmd, then run render_study1.R.
+# Run this script alone: Rscript study1_analysis.R (from any folder)
+# =============================================================================
+
+# =============================================================================
+# Study 1: analysis script, extracted from study1_analysis.qmd with knitr::purl().
 # The .qmd is the master file. Edit the .qmd, then extract this script again.
 # Render the report: open study1_analysis.qmd in RStudio and click Render.
 # Run this script alone: Rscript study1_analysis.R (from any folder)
