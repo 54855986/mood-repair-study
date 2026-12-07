@@ -1,11 +1,8 @@
 # Replication and Extension of Hurst and Sintov (2022, Study 2)
 
-This repository contains the analysis code, the power simulations, and the results of two studies. Both use the guilt induction of Hurst and Sintov (2022, Study 2), in which participants receive negative feedback about the carbon footprint of a company they voted to support.
+This repository contains the analysis code, the power simulation, and the results of Study 1. Study 1 used the guilt induction of Hurst and Sintov (2022, Study 2), in which participants receive negative feedback about the carbon footprint of a company they voted to support. It tested whether the guilt induction raises the motivation to repair one's mood and whether the promise of feeling better soon weakens that motivation. Four conditions (control, guilt induction only, neutral promise, relief promise), N = 1,000.
 
-- **Study 1** tested whether the guilt induction raises the motivation to repair one's mood and whether the promise of feeling better soon weakens that motivation. Four conditions (control, guilt induction only, neutral promise, relief promise), N = 1,000.
-- **Study 2** is a preregistered very close replication and extension of Hurst and Sintov (2022, Study 2).
-
-**Status:** in preparation. The reports run on simulated data. The preregistrations, materials, and data will be added here.
+**Status:** in preparation. The reports run on simulated data. The preregistration, materials, and data will be added here.
 
 ## Contents
 
@@ -21,9 +18,8 @@ This repository contains the analysis code, the power simulations, and the resul
 | | `table2_deviations.md` | Table 2, the deviations from Hurst and Sintov (2022, Study 2) |
 | `study_1/figures/` | `figure_flow.png` | Figure 1, the order of the survey steps in the four conditions |
 | | `figure_flow.R` | The R script that draws Figure 1 |
-| `study_2/reanalysis/` | | Reanalysis of the original data of Hurst and Sintov (2022, Study 2) |
-| `study_2/power_analysis/` | | Power simulation for Study 2 |
-| `study_2/preregistered_analysis/` | | Preregistered analysis for Study 2, tested on simulated data |
+| `study_1/reanalysis/` | `reanalysis_hurst_sintov_2022.R` | Reanalysis of the original data of Hurst and Sintov (2022, Study 2) |
+| | `reanalysis_results.csv` | Results of the reanalysis |
 
 ## Viewing the Results
 
@@ -33,9 +29,9 @@ Open `study_1/study1_analysis.html` in a browser. It contains the text, the code
 
 The analyses run in R (version 4.5 or later).
 
-1. Install the R packages `ggplot2`, `knitr`, and `rmarkdown`. Study 2 also needs `effectsize`, `MASS`, and `patchwork`.
+1. Install the R packages `ggplot2`, `knitr`, and `rmarkdown`. The reanalysis also needs `effectsize`.
 2. **Study 1.** Open `study_1/study1_analysis.qmd` in RStudio and click **Render**. The report reads the saved power results and renders in a few seconds. To rerun the power simulation, run `study1_power.R` first (about one minute).
-3. **Study 2.** The Study 2 scripts use PROCESS for R (Hayes). Download it from https://www.processmacro.org. PROCESS is not included here, because its license does not allow redistribution.
+3. **Reanalysis.** The reanalysis uses PROCESS for R (Hayes). Download it from https://www.processmacro.org. PROCESS is not included here, because its license does not allow redistribution.
 
 ## Original Study
 
