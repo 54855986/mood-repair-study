@@ -1,0 +1,189 @@
+---
+title: "Study 1: Power Analysis"
+subtitle: "Simulation of the manipulation checks and hypotheses under simple randomization"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-fold: true
+    code-summary: "Show the code"
+    theme: cosmo
+    fig-width: 7
+    fig-height: 4
+  gfm:
+    echo: false
+    fig-width: 7
+    fig-height: 4
+    fig-dpi: 150
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Purpose
+
+This report estimates the power of the three manipulation checks (MC1 to MC3) and the three hypotheses (H1 to H3) of Study 1. Power is the chance that a test is supported when the predicted pattern of effects is true. The simulation used the allocation, the comparisons, and the decision rules of the analysis report (`study1_analysis.qmd`).
+
+# Design
+
+Study 1 had four conditions. LimeSurvey assigned each participant to one of them with equal probability (simple randomization), so the condition sizes varied around N / 4.
+
+| Condition | Feedback on the vote | Promise after the guilt and pride ratings |
+|---|---|---|
+| Control | none | none |
+| Guilt induction only | negative carbon feedback | none |
+| Neutral promise | negative carbon feedback | four neutral pictures at the end of the survey |
+| Relief promise | negative carbon feedback | four pleasant pictures at the end of the survey |
+
+| Test | Prediction | Comparison |
+|---|---|---|
+| MC1 | The guilt induction raises experienced guilt. | guilt induction only vs. control |
+| MC2 | After the guilt induction, the relief promise raises anticipated mood. | relief promise vs. guilt induction only |
+| MC3 | After the guilt induction, the neutral promise does not raise anticipated mood. | neutral promise vs. guilt induction only |
+| H1 | The guilt induction raises mood repair motivation. | guilt induction only vs. control |
+| H2 | After the guilt induction, the relief promise lowers mood repair motivation. | relief promise vs. guilt induction only |
+| H3 | After the guilt induction, the neutral promise does not lower mood repair motivation. | neutral promise vs. guilt induction only |
+
+# Simulation
+
+Each simulated study drew N participants, assigned each of them to a condition with probability 1/4, and generated the three outcomes in standard-deviation units, so every effect is a Cohen's *d*. The true pattern was the predicted one, with every predicted effect exactly at the smallest effect size of interest (SESOI).
+
+| Outcome | Control | Guilt induction only | Neutral promise | Relief promise |
+|---|---|---|---|---|
+| Experienced guilt | 0 | SESOI | SESOI | SESOI |
+| Mood repair motivation | 0 | SESOI | SESOI | 0 |
+| Anticipated mood | 0 | 0 | 0 | SESOI |
+
+So the true effects were MC1 = MC2 = H1 = +SESOI, H2 = −SESOI, and MC3 = H3 = 0. Simulating MC1 and MC2 at the SESOI is conservative, because earlier studies found much larger effects. Our reanalysis of Hurst and Sintov (2022, Study 2) found *d* = 1.10 for the guilt induction, and Batson et al. (1989, Study 3) reported anticipated mood of 5.20 and 7.52 on a 1 to 9 scale (page not yet verified).
+
+Each test compared two conditions with a 95% confidence interval (CI) and applied the decision rule of the analysis.
+
+| Prediction | Supported if |
+|---|---|
+| raises (MC1, MC2, H1) | CI lower limit above 0 and upper limit above SESOI |
+| lowers (H2) | CI upper limit below 0 and lower limit below −SESOI |
+| does not raise (MC3) | CI upper limit below SESOI |
+| does not lower (H3) | CI lower limit above −SESOI |
+
+The simulation made three simplifications. The outcomes were normal with SD = 1 in every condition. The three outcomes were independent, which leaves the power of each test unchanged. The covariates were left out, and because they can only shrink the error, the power for H1 to H3 is slightly conservative.
+
+```{r settings}
+n_sims <- 5000                          # simulated studies per setting
+sesois <- c(0.20, 0.30)                 # SESOI compared (chosen: 0.30)
+n_tot  <- c(800, 900, 1000, 1100, 1200) # total N compared (chosen: 1,000)
+rerun  <- FALSE                         # TRUE = run the simulation again (about one minute)
+
+library(ggplot2)
+library(knitr)
+
+# Folder of this report. The results are saved here and reused on the next render.
+file_arg <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)), fixed = TRUE)
+run_alone <- length(file_arg) == 1 && !isTRUE(getOption("knitr.in.progress"))   # run with Rscript
+out_dir <- if (run_alone) dirname(normalizePath(file_arg)) else normalizePath(getwd())
+res_file <- file.path(out_dir, "study1_power_results.csv")
+
+theme_set(theme_minimal(base_size = 12) +
+            theme(text = element_text(colour = "black"), axis.text = element_text(colour = "black"),
+                  panel.grid.minor = element_blank()))
+```
+
+```{r simulation}
+# Condition codes: 1 control, 2 guilt induction only, 3 neutral promise, 4 relief promise
+
+# 95% CI of the difference "condition a minus condition b"
+# (equal-variance t, the same interval as lm(outcome ~ condition indicator) on the two conditions)
+ci <- function(y, cond, a, b) t.test(y[cond == a], y[cond == b], var.equal = TRUE)$conf.int
+
+# One simulated study: TRUE/FALSE for "supported" in each of the six tests
+one_study <- function(N, s) {
+  cond  <- sample(1:4, N, replace = TRUE)          # simple randomization
+  guilt <- c(0, s, s, s)[cond] + rnorm(N)          # experienced guilt
+  motiv <- c(0, s, s, 0)[cond] + rnorm(N)          # mood repair motivation
+  mood  <- c(0, 0, 0, s)[cond] + rnorm(N)          # anticipated mood
+  mc1 <- ci(guilt, cond, 2, 1)
+  mc2 <- ci(mood,  cond, 4, 2)
+  mc3 <- ci(mood,  cond, 3, 2)
+  h1  <- ci(motiv, cond, 2, 1)
+  h2  <- ci(motiv, cond, 4, 2)
+  h3  <- ci(motiv, cond, 3, 2)
+  c(MC1 = mc1[1] > 0 & mc1[2] > s,      # raises
+    MC2 = mc2[1] > 0 & mc2[2] > s,      # raises
+    MC3 = mc3[2] < s,                   # does not raise
+    H1  = h1[1]  > 0 & h1[2]  > s,      # raises
+    H2  = h2[2]  < 0 & h2[1]  < -s,     # lowers
+    H3  = h3[1]  > -s,                  # does not lower
+    smallest = min(tabulate(cond, 4)))  # size of the smallest condition
+}
+
+# Power for one total N and one SESOI
+power_at <- function(N, s) {
+  sims <- replicate(n_sims, one_study(N, s))
+  ok   <- sims[1:6, ] == 1
+  p    <- rowMeans(ok)
+  data.frame(N = N, SESOI = s, t(round(p, 3)),
+             H2_and_H3 = round(mean(ok["H2", ] & ok["H3", ]), 3),
+             lowest    = round(min(p), 3),
+             smallest_condition_median = median(sims["smallest", ]))
+}
+
+if (rerun || !file.exists(res_file)) {
+  set.seed(1)
+  results <- do.call(rbind, lapply(sesois, function(s)
+    do.call(rbind, lapply(n_tot, function(N) power_at(N, s)))))
+  write.csv(results, res_file, row.names = FALSE)
+} else {
+  results <- read.csv(res_file)          # saved results of the last run (seed 1)
+}
+```
+
+# Results
+
+```{r table}
+tab_for <- function(s) {
+  r <- subset(results, SESOI == s)
+  kable(r[, c("N", "MC1", "MC2", "MC3", "H1", "H2", "H3", "H2_and_H3", "smallest_condition_median")],
+        col.names = c("Total N", "MC1", "MC2", "MC3", "H1", "H2", "H3", "H2 and H3", "Smallest condition (median)"),
+        digits = 3, row.names = FALSE,
+        caption = sprintf("Power at SESOI d = %.2f (%s simulated studies per row)", s, format(n_sims, big.mark = ",")))
+}
+tab_for(0.30)
+```
+
+```{r plot, fig.height = 3.8}
+r30  <- subset(results, SESOI == 0.30)
+long <- do.call(rbind, lapply(c("MC1", "MC2", "MC3", "H1", "H2", "H3"), function(t)
+  data.frame(N = r30$N, test = t, power = r30[[t]])))
+ggplot(long, aes(N, power, colour = test)) +
+  geom_hline(yintercept = 0.90, linetype = "dashed", colour = "grey40") +
+  geom_hline(yintercept = 0.80, linetype = "dotted", colour = "grey40") +
+  geom_vline(xintercept = 1000, colour = "grey70") +
+  geom_line(linewidth = 0.8) + geom_point(size = 2) +
+  scale_colour_manual(values = c(MC1 = "#6B4226", MC2 = "#7D4E6D", MC3 = "#E07B39",
+                                 H1 = "#B7472A", H2 = "#708238", H3 = "#D4A017")) +
+  scale_x_continuous(breaks = n_tot, labels = format(n_tot, big.mark = ",")) +
+  scale_y_continuous(limits = c(0.5, 1), breaks = seq(0.5, 1, 0.1)) +
+  labs(x = "Total N", y = "Power", colour = NULL,
+       title = "Power at SESOI d = 0.30 (dashed line = .90, dotted line = .80)")
+```
+
+```{r numbers}
+p1000 <- subset(results, SESOI == 0.30 & N == 1000)
+f <- function(x) sub("^0", "", sprintf("%.2f", x))
+```
+
+At the planned N = 1,000 and SESOI *d* = 0.30, every manipulation check and hypothesis had a power between `r f(p1000$lowest)` and `r f(max(unlist(p1000[c("MC1","MC2","MC3","H1","H2","H3")])))`, above the target of .90. The smallest condition held `r p1000$smallest_condition_median` participants in the median simulated study. The chance that H2 and H3 were both supported in the same study was `r f(p1000$H2_and_H3)`, lower than either power alone, because the two tests share the guilt induction only condition.
+
+A SESOI of *d* = 0.20 would have needed a much larger sample.
+
+```{r table20}
+tab_for(0.20)
+```
+
+# Session information
+
+```{r session}
+sessionInfo()
+```
