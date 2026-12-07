@@ -24,7 +24,7 @@ This repository contains the analysis code, the power simulation, and the result
 
 ## Viewing the Results
 
-Open [`study_1/study1_analysis.md`](study_1/study1_analysis.md) on GitHub. It shows the text, the tables, and the figures. The code is in the `.qmd` and `.R` files. The `.html` version also shows the code. Download it and open it in a browser.
+Open [`study1_analysis.md`](study1_analysis.md) on GitHub (the same report is also in `study_1/`). It shows the text, the tables, and the figures. The code is in the `.qmd` and `.R` files. The `.html` version also shows the code. Download it and open it in a browser.
 
 ## Running the Code
 
