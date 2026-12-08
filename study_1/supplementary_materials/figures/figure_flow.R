@@ -40,13 +40,13 @@ heads <- c("Control", "Guilt induction\nonly", "Neutral promise", "Relief promis
 for (i in 1:4) txt(x[i], 0.945, heads[i], bold = TRUE, size = 9.5)
 
 # Rows shared by all conditions
-full(1, "Consent, demographics, and bot check (after the age question)")
+full(1, "Consent, demographics, and bot check (after the gender question)")
 full(2, "Environmental self-identity and filler task")
 full(3, "Mission statements and vote")
 full(5, "Experienced guilt and pride")
 full(7, "Mood repair motivation (outcome)", shade = TRUE)
 full(8, "Anticipated mood (manipulation check)")
-full(10, "Feedback perception")
+full(9, "Feedback perception")
 full(11, "Debriefing")
 
 # Row 4: feedback
@@ -58,10 +58,10 @@ s <- span(1, 2); box(s[1], 6, "No promise", width = s[2], empty = TRUE)
 box(x[3], 6, "Neutral pictures promised\n(10 s minimum)")
 box(x[4], 6, "Pleasant pictures promised\n(10 s minimum)")
 
-# Row 9: picture task
-s <- span(1, 2); box(s[1], 9, "No pictures", width = s[2], empty = TRUE)
-box(x[3], 9, "Choice of the most\nneutral of 4 pictures")
-box(x[4], 9, "Choice of the most\npleasant of 4 pictures")
+# Row 10: picture task (last task of the study)
+s <- span(1, 2); box(s[1], 10, "No pictures", width = s[2], empty = TRUE)
+box(x[3], 10, "Choice of the most\nneutral of 4 pictures")
+box(x[4], 10, "Choice of the most\npleasant of 4 pictures")
 
 # Legend
 txt(0.035, 0.035, "Shaded = outcome. Dashed = nothing shown. About 250 per condition.\nThe control and guilt induction only conditions follow Hurst and Sintov (2022, Study 2) up to the guilt and pride ratings.",

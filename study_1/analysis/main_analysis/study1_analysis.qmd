@@ -1,401 +1,298 @@
 ---
-title: "Study 1: Analysis Report"
-subtitle: "Guilt induction, promise of relief, and mood repair motivation (simulated data)"
+title: "Study 1: Analysis"
 format:
-  html:
-    embed-resources: true
-    toc: true
-    toc-depth: 2
-    number-sections: true
+  gfm:
+    html-preview: false
+    fig-format: png
     code-fold: true
     code-summary: "Show the code"
-    theme: cosmo
-    fig-width: 7
-    fig-height: 4
 execute:
   echo: true
   warning: false
   message: false
 ---
 
-::: {.callout-warning}
-## Simulated data
-This report runs on simulated data. The numbers show that the code works and how the results will be reported. They are not findings. To analyse the real data, set `data_file` in the first code chunk to the name of the data file and render again.
-:::
+**Contents**
 
-# Purpose and design
+1. [Purpose](#purpose)
+2. [Settings](#settings)
+3. [Participants and exclusions](#participants-and-exclusions)
+4. [Measures and reliability](#measures-and-reliability)
+5. [Descriptive statistics](#descriptive-statistics)
+6. [Analysis strategy](#analysis-strategy)
+7. [Manipulation checks](#manipulation-checks)
+8. [Hypotheses](#hypotheses)
+9. [Sensitivity analyses](#sensitivity-analyses)
+10. [Exploratory analyses](#exploratory-analyses)
+11. [Saved results](#saved-results)
+12. [Software](#software)
 
-Study 1 tested whether experienced guilt raises the motivation to repair one's mood, and whether the promise of feeling better soon weakens that motivation. The study used a between-subjects design with two factors. The first factor was the guilt induction (control or guilt induction). The second factor was the promise (no promise, neutral promise, or relief promise), nested within the guilt induction. LimeSurvey assigned each participant to one of the four conditions with equal probability, so each condition held about 250 of the 1,000 participants.
+# Purpose
 
-| Condition | Feedback on the vote | Promise after the guilt and pride ratings |
-|---|---|---|
-| Control | none | none |
-| Guilt induction only | negative carbon feedback | none |
-| Neutral promise | negative carbon feedback | four neutral pictures at the end of the survey |
-| Relief promise | negative carbon feedback | four pleasant pictures at the end of the survey |
+This report contains the complete analysis of Study 1. It tests three manipulation checks (MC1 to MC3) and four hypotheses (H1 to H4), and it runs two sensitivity analyses (S1 and S2) and two exploratory analyses (E1 and E2). Table 1 of the manuscript lists every test with its decision rule. The sample size is justified in the power report (`study1_power.md`).
 
-Each manipulation check and each hypothesis compares two conditions that differ in one manipulation. The guilt induction only condition is the comparison condition for both promises.
+# Settings
 
-| Test | Prediction | Comparison | Outcome | Covariates |
-|---|---|---|---|---|
-| MC1 | The guilt induction raises experienced guilt. | guilt induction only vs. control | experienced guilt | none |
-| MC2 | After the guilt induction, the relief promise raises anticipated mood. | relief promise vs. guilt induction only | anticipated mood | none |
-| MC3 | After the guilt induction, the neutral promise does not raise anticipated mood. | neutral promise vs. guilt induction only | anticipated mood | none |
-| H1 | The guilt induction raises mood repair motivation. | guilt induction only vs. control | mood repair motivation | yes |
-| H2 | After the guilt induction, the relief promise lowers mood repair motivation. | relief promise vs. guilt induction only | mood repair motivation | yes |
-| H3 | After the guilt induction, the neutral promise does not lower mood repair motivation. | neutral promise vs. guilt induction only | mood repair motivation | yes |
-| E1 | After the guilt induction, the relief promise lowers mood repair motivation compared with the neutral promise. | relief promise vs. neutral promise | mood repair motivation | yes |
-| E2 | After the guilt induction, the relief promise raises anticipated mood compared with the neutral promise. | relief promise vs. neutral promise | anticipated mood | none |
-| E3 | Environmental self-identity strengthens the effect of the guilt induction on experienced guilt. | all four conditions | experienced guilt | none |
-| S1 | H1 to H3 hold without covariates. | as H1 to H3 | mood repair motivation | none |
-
-The covariates are environmental self-identity, gender, age, education, and political orientation. All were measured before any manipulation.
-
-# Decision rules
-
-Every outcome is z-scored across all participants, so the coefficient of the condition indicator is a Cohen's *d*. Each verdict comes from the position of the 95% confidence interval (CI) relative to zero and to the smallest effect size of interest (SESOI), *d* = 0.30.
-
-| Prediction | Supported | Not supported | Inconclusive |
-|---|---|---|---|
-| raises (MC1, MC2, H1) | whole CI above 0 and upper limit above 0.30 | whole CI below 0.30 | otherwise |
-| lowers (H2) | whole CI below 0 and lower limit below -0.30 | whole CI above -0.30 | otherwise |
-| does not raise (MC3) | whole CI below 0.30 | whole CI above 0.30 | otherwise |
-| does not lower (H3) | whole CI above -0.30 | whole CI below -0.30 | otherwise |
-
-Each hypothesis is interpreted only if its manipulation check is supported (MC1 for H1, MC2 for H2, MC3 for H3). The exploratory analyses report the estimate and its 95% CI without a verdict. The CIs are not corrected for multiple tests.
-
-```{r setup}
-# ---- Settings ------------------------------------------------------------------
-data_file <- NA      # name of the real data file in the folder of this report, e.g. "study1_data.csv". NA = simulated data
-sesoi     <- 0.30    # smallest effect size of interest (Cohen's d)
-set.seed(2026)
-
-library(ggplot2)
+```{r settings}
 library(knitr)
-
-# Folder of this report. All files (power results, data, saved results) are read from
-# and written to this folder, so the report runs from RStudio, Render and Rscript alike.
-file_arg <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)), fixed = TRUE)
-run_alone <- length(file_arg) == 1 && !isTRUE(getOption("knitr.in.progress"))   # run with Rscript
-out_dir <- if (run_alone) dirname(normalizePath(file_arg)) else normalizePath(getwd())
-
-# Condition labels, codes 1 to 4
+data_file <- NA      # name of the data file in this folder, e.g. "study1_data.csv". NA = simulated data
+sesoi     <- 0.30    # SESOI of MC1 to MC3 and H1 to H3 (d)
+sesoi_h4  <- 0.22    # SESOI of H4 (b)
+set.seed(2026)
 cond_labels <- c("Control", "Guilt induction only", "Neutral promise", "Relief promise")
 
-# Colours (autumn palette) and a plain theme with black text
-pal <- c("Control" = "#6B4226", "Guilt induction only" = "#B7472A",
-         "Neutral promise" = "#D4A017", "Relief promise" = "#708238")
-theme_set(theme_minimal(base_size = 12) +
-            theme(text = element_text(colour = "black"), axis.text = element_text(colour = "black"),
-                  panel.grid.minor = element_blank()))
+# Folder of this report: files are read from and written to it,
+# whether the report is rendered or its chunks are run in the console
+here <- if (isTRUE(getOption("knitr.in.progress"))) getwd() else
+  dirname(rstudioapi::getSourceEditorContext()$path)
+
+# Text helpers for the results sentences
+f2  <- function(x) sprintf("%.2f", x)
+apa <- function(est, lo, hi, sym = "d") sprintf("*%s* = %s, 95%% CI [%s, %s]", sym, f2(est), f2(lo), f2(hi))
 ```
 
-# Power analysis
+`r if (is.na(data_file)) "**Simulated data.** This report runs on simulated data. The numbers only show that the code works and how the results will be reported. They are not findings. To analyse the real data, set data_file in the Settings chunk and render again."`
 
-The power analysis simulated 5,000 studies per setting with the allocation of the real study, simple randomization of every participant to one of the four conditions. Each simulated study had the predicted pattern of effects at exactly the SESOI, *d* = 0.30, which is conservative for the manipulation checks. Power is the chance that a test is supported when the predicted pattern is true. The script is `study1_power.R` and it saves its results in `study1_power_results.csv`, which this section reads.
+# Participants and exclusions
 
-```{r power}
-pw_file <- file.path(out_dir, "study1_power_results.csv")
-pw <- read.csv(pw_file)
-pw30 <- subset(pw, SESOI == 0.30)
-kable(pw30[, c("N", "MC1", "MC2", "MC3", "H1", "H2", "H3", "H2_and_H3", "smallest_condition_median")],
-      col.names = c("Total N", "MC1", "MC2", "MC3", "H1", "H2", "H3", "H2 and H3", "Smallest condition (median)"),
-      digits = 3, caption = "Power at SESOI d = 0.30 under simple randomization (5,000 simulated studies per row)")
-```
-
-```{r power-plot, fig.height = 3.6}
-long <- do.call(rbind, lapply(c("MC1", "MC2", "MC3", "H1", "H2", "H3"), function(t)
-  data.frame(N = pw30$N, test = t, power = pw30[[t]])))
-ggplot(long, aes(N, power, colour = test)) +
-  geom_hline(yintercept = c(0.80, 0.90), linetype = c("dotted", "dashed"), colour = "grey40") +
-  geom_vline(xintercept = 1000, colour = "grey70") +
-  geom_line(linewidth = 0.8) + geom_point(size = 2) +
-  scale_colour_manual(values = c(MC1 = "#6B4226", MC2 = "#7D4E6D", MC3 = "#E07B39",
-                                 H1 = "#B7472A", H2 = "#708238", H3 = "#D4A017")) +
-  scale_y_continuous(limits = c(0.5, 1), breaks = seq(0.5, 1, 0.1)) +
-  labs(x = "Total N", y = "Power", colour = NULL,
-       title = "Every test reaches a power of .90 at N = 1,000")
-```
-
-At the planned N = 1,000, every manipulation check and hypothesis has a power of at least `r sub("^0", "", sprintf("%.2f", min(unlist(pw30[pw30$N == 1000, c("MC1","MC2","MC3","H1","H2","H3")]))))`. The chance that H2 and H3 are both supported in the same study is `r sub("^0", "", sprintf("%.2f", pw30$H2_and_H3[pw30$N == 1000]))`, lower than each power alone because the two tests share the guilt induction only condition.
-
-# Data
+We excluded incomplete responses and second responses from the same Prolific ID. Participants who failed the bot check stayed in the sample. Only the sensitivity analysis S1 leaves them out.
 
 ```{r data}
 if (is.na(data_file)) {
-  # ---- Simulated data ------------------------------------------------------------
-  # Built so that every effect the report tests is present, with realistic scales.
-  N  <- 1000
-  d  <- data.frame(prolific_id = sprintf("P%04d", 1:N),
-                   cond = sample(1:4, N, replace = TRUE))             # simple randomization
-  g  <- as.numeric(d$cond >= 2)                                       # guilt induction
-  e  <- rnorm(N)                                                      # environmental self-identity
-  clamp <- function(x, k) pmin(k, pmax(1, round(x)))
-  lat_g <- -0.8 + g * (1.4 + 0.35 * e) + rnorm(N, 0, 0.8)             # experienced guilt
-  lat_p <- -0.5 * g + 0.2 * e + rnorm(N)                              # experienced pride
-  lat_m <- 0.40 * (d$cond %in% 2:3) - 0.05 * (d$cond == 4) + 0.15 * e + rnorm(N)  # motivation
-  lat_a <- 0.80 * (d$cond == 4) - 0.20 * g + rnorm(N)       # anticipated mood
-  for (i in 1:3) d[[paste0("eid_", i)]]       <- clamp(5.2 + 1.2 * e     + rnorm(N, 0, 0.45), 7)
-  for (i in 1:3) d[[paste0("guilt_exp_", i)]] <- clamp(1.9 + 0.9 * lat_g + rnorm(N, 0, 0.40), 5)
-  for (i in 1:3) d[[paste0("pride_exp_", i)]] <- clamp(2.6 + 0.8 * lat_p + rnorm(N, 0, 0.45), 5)
-  for (i in 1:5) d[[paste0("repair_motiv_", i)]] <- clamp(4.3 + 1.1 * lat_m + rnorm(N, 0, 0.75), 7)
-  d$repair_motiv_1 <- 8 - d$repair_motiv_1                            # items 1 and 3 are worded
-  d$repair_motiv_3 <- 8 - d$repair_motiv_3                            # in the opposite direction
-  for (i in 1:2) d[[paste0("antmood_exp_", i)]] <- clamp(5.8 + 1.4 * lat_a + rnorm(N, 0, 0.5), 9)
+  # Simulated data in the format of the survey export (codes 1 to 4 = the four conditions)
+  N <- 1000
+  d <- data.frame(id = 1:N, prolific_id = sprintf("P%04d", 1:N), cond = sample(1:4, N, replace = TRUE))
+  g <- as.numeric(d$cond >= 2); e <- rnorm(N)
+  item <- function(lat, m, s, k, err) pmin(k, pmax(1, round(m + s * lat + rnorm(N, 0, err))))
+  lat_g <- -0.8 + g * (1.4 + 0.35 * e) + rnorm(N, 0, 0.8)
+  lat_m <- 0.40 * (d$cond %in% 2:3) - 0.05 * (d$cond == 4) + 0.15 * e + rnorm(N)
+  lat_a <- 0.80 * (d$cond == 4) - 0.20 * g + rnorm(N)
+  for (i in 1:3) d[[paste0("eid_", i)]]          <- item(e, 5.2, 1.2, 7, 0.45)
+  for (i in 1:3) d[[paste0("guilt_exp_", i)]]    <- item(lat_g, 1.9, 0.9, 5, 0.40)
+  for (i in 1:3) d[[paste0("pride_exp_", i)]]    <- item(-0.5 * g + rnorm(N), 2.6, 0.8, 5, 0.45)
+  for (i in 1:5) d[[paste0("repair_motiv_", i)]] <- item(lat_m, 4.3, 1.1, 7, 0.75)
+  d$repair_motiv_1 <- 8 - d$repair_motiv_1   # items 1 and 3 are worded in the opposite direction
+  d$repair_motiv_3 <- 8 - d$repair_motiv_3
+  for (i in 1:2) d[[paste0("antmood_exp_", i)]]  <- item(lat_a, 5.8, 1.4, 9, 0.5)
   d$gender <- sample(c("man", "woman", "other"), N, TRUE, c(.48, .48, .04))
   d$age    <- round(pmin(80, pmax(18, rnorm(N, 40, 13))))
   d$edu    <- sample(1:6, N, TRUE, c(.02, .15, .22, .10, .33, .18))
-  d$pol    <- clamp(4.2 + 0.6 * e + rnorm(N, 0, 1.5), 7)               # 1 = extremely conservative
-  d$bot_check <- sample(c("leg", "His leg", "a leg", "legs", "arm", ""), N, TRUE,
-                        c(.70, .15, .08, .04, .02, .01))
-  d$feedback_perception <- ifelse(g == 1, clamp(2.2 + rnorm(N, 0, 1), 7), NA)  # NA = "N/A" option
+  d$pol    <- item(e, 4.2, 0.6, 7, 1.5)
+  d$bot_check <- sample(c("leg", "His leg", "legs", "arm", ""), N, TRUE, c(.75, .15, .06, .03, .01))
+  d$feedback_perception <- ifelse(g == 1, item(rnorm(N), 2.2, 1, 7, 0), NA)   # NA = the N/A option
 } else {
-  d <- read.csv(file.path(out_dir, data_file))
+  d <- read.csv(file.path(here, data_file))
 }
 
-# ---- Exclusions (preregistered) ------------------------------------------------------
+# Exclusions: incomplete responses, then second responses from the same Prolific ID
 n_raw <- nrow(d)
-d <- d[complete.cases(d[, c("cond", grep("^(eid|guilt_exp|pride_exp|repair_motiv|antmood_exp)_", names(d), value = TRUE),
-                            "gender", "age", "edu", "pol")]), ]          # incomplete responses
+needed <- c("cond", grep("^(eid|guilt_exp|pride_exp|repair_motiv|antmood_exp)_", names(d), value = TRUE),
+            "gender", "age", "edu", "pol")
+d <- d[complete.cases(d[, needed]), ]
 n_complete <- nrow(d)
-d <- d[!duplicated(d$prolific_id), ]                                  # keep the first response per Prolific ID
-n_final <- nrow(d)
+d <- d[order(d$id), ]                     # LimeSurvey response ID, in order of arrival
+d <- d[!duplicated(d$prolific_id), ]     # keeps the first response per Prolific ID
 d$condition <- factor(cond_labels[d$cond], levels = cond_labels)
+d$bot_pass  <- grepl("\\blegs?\\b", d$bot_check, ignore.case = TRUE)   # passed if the answer names the leg
+
+kable(data.frame(Condition = cond_labels,
+                 n = as.vector(table(d$condition)),
+                 `Women (%)` = round(100 * tapply(d$gender == "woman", d$condition, mean)),
+                 `Age, M (SD)` = tapply(d$age, d$condition, function(x) sprintf("%.1f (%.1f)", mean(x), sd(x))),
+                 `Bot check passed (%)` = round(100 * tapply(d$bot_pass, d$condition, mean)),
+                 check.names = FALSE, row.names = NULL),
+      caption = "Table 1. Participants by condition")
 ```
 
-The data held `r n_raw` responses. We excluded `r n_raw - n_complete` incomplete responses and `r n_complete - n_final` second responses from the same Prolific ID, which left `r n_final` participants. Participants who failed the bot check stayed in the sample.
+The data held `r n_raw` responses. We excluded `r n_raw - n_complete` incomplete responses and `r n_complete - nrow(d)` second responses from the same Prolific ID, which left `r nrow(d)` participants (Table 1). Of these, `r sum(d$bot_pass)` passed the bot check.
 
-```{r allocation}
-kable(as.data.frame(table(Condition = d$condition)), col.names = c("Condition", "n"),
-      caption = "Participants per condition")
-```
+# Measures and reliability
 
-## Scores and reliability
-
-Each score is the mean of its items. The first and third mood repair motivation items are reverse scored.
+Each score is the mean of its items. The first and third mood repair motivation items are reverse scored. Environmental self-identity (EID) was rated from 1 to 7, experienced guilt from 1 to 5, mood repair motivation from 1 to 7, anticipated mood from 1 to 9, and feedback perception from 1 (*extremely bad*) to 7 (*extremely good*).
 
 ```{r scores}
-alpha <- function(x) { k <- ncol(x); k / (k - 1) * (1 - sum(apply(x, 2, var)) / var(rowSums(x))) }
-d$repair_motiv_1r <- 8 - d$repair_motiv_1
-d$repair_motiv_3r <- 8 - d$repair_motiv_3
+d$repair_motiv_1 <- 8 - d$repair_motiv_1   # reverse scored
+d$repair_motiv_3 <- 8 - d$repair_motiv_3
 items <- list(eid          = paste0("eid_", 1:3),
               guilt_exp    = paste0("guilt_exp_", 1:3),
-              pride_exp    = paste0("pride_exp_", 1:3),
-              repair_motiv = c("repair_motiv_1r", "repair_motiv_2", "repair_motiv_3r",
-                               "repair_motiv_4", "repair_motiv_5"),
+              repair_motiv = paste0("repair_motiv_", 1:5),
               antmood_exp  = paste0("antmood_exp_", 1:2))
 for (s in names(items)) d[[s]] <- rowMeans(d[, items[[s]]])
 
-scale_names <- c(eid = "Environmental self-identity (1-7)", guilt_exp = "Experienced guilt (1-5)",
-                 pride_exp = "Experienced pride (1-5)", repair_motiv = "Mood repair motivation (1-7)",
-                 antmood_exp = "Anticipated mood (1-9)")
-kable(data.frame(Scale = scale_names[names(items)], Items = sapply(items, length),
-                 alpha = sapply(items, function(i) alpha(d[, i]))),
-      row.names = FALSE, digits = 2, col.names = c("Scale", "Items", "Cronbach's alpha"))
+alpha <- function(x) { k <- ncol(x); k / (k - 1) * (1 - sum(apply(x, 2, var)) / var(rowSums(x))) }
+kable(data.frame(Scale = c("Environmental self-identity", "Experienced guilt", "Mood repair motivation", "Anticipated mood"),
+                 Items = lengths(items), alpha = sapply(items, function(i) alpha(d[, i])), row.names = NULL),
+      digits = 2, col.names = c("Scale", "Items", "Cronbach's alpha"), caption = "Table 2. Reliability")
 ```
 
-## Descriptive statistics
+# Descriptive statistics
 
 ```{r descriptives}
-desc <- aggregate(cbind(eid, guilt_exp, pride_exp, repair_motiv, antmood_exp) ~ condition, data = d,
-                  FUN = function(x) sprintf("%.2f (%.2f)", mean(x), sd(x)))
-names(desc) <- c("Condition", "EID", "Guilt", "Pride", "Mood repair motivation", "Anticipated mood")
-kable(desc, caption = "Mean (SD) by condition")
+m_sd <- function(x) if (all(is.na(x))) "N/A" else sprintf("%.2f (%.2f)", mean(x, na.rm = TRUE), sd(x, na.rm = TRUE))
+vars <- c(eid = "EID", guilt_exp = "Experienced guilt", repair_motiv = "Mood repair motivation",
+          antmood_exp = "Anticipated mood", feedback_perception = "Feedback perception")
+desc <- sapply(names(vars), function(v) tapply(d[[v]], d$condition, m_sd))
+kable(data.frame(Condition = cond_labels, desc, row.names = NULL, check.names = FALSE),
+      col.names = c("Condition", vars), caption = "Table 3. Mean (SD) by condition")
 ```
 
-```{r means-plot, fig.height = 4.2}
-mean_ci <- function(x) { m <- mean(x); h <- qt(.975, length(x) - 1) * sd(x) / sqrt(length(x)); c(m, m - h, m + h) }
-outcomes <- c(guilt_exp = "Experienced guilt", antmood_exp = "Anticipated mood",
-              repair_motiv = "Mood repair motivation")
-md <- do.call(rbind, lapply(names(outcomes), function(o) {
-  a <- aggregate(d[[o]], list(condition = d$condition), mean_ci)
-  data.frame(outcome = outcomes[o], condition = a$condition, m = a$x[, 1], lo = a$x[, 2], hi = a$x[, 3])
-}))
-md$outcome <- factor(md$outcome, levels = outcomes)
-ggplot(md, aes(condition, m, colour = condition)) +
-  geom_pointrange(aes(ymin = lo, ymax = hi), size = 0.5) +
-  facet_wrap(~ outcome, scales = "free_y") +
-  scale_colour_manual(values = pal, guide = "none") +
-  scale_x_discrete(labels = c("Control", "Guilt\nonly", "Neutral\npromise", "Relief\npromise")) +
-  labs(x = NULL, y = "Mean with 95% CI", title = "Outcome means by condition")
-```
+# Analysis strategy
 
-## Bot check and feedback perception
+**Models.** Each manipulation check, each of H1 to H3, and each exploratory analysis compared two conditions with an ordinary least squares regression of the outcome on a variable coded 1 for the manipulated condition and 0 for the comparison condition. The models of H1 to H3 and E1 included environmental self-identity, gender, age, education and political orientation as covariates. H4 used all participants and regressed experienced guilt on the guilt induction (coded 1 for the three conditions with the guilt induction and 0 for control), z-scored EID and their interaction, without covariates.
 
-These two items are reported as descriptives only. No participant was excluded on them.
+**Effect sizes.** Each outcome was divided by its standard deviation pooled within the four conditions. Every coefficient and its 95% confidence interval (CI) is therefore a Cohen's *d*. In H4, *b* is the change in the effect of the guilt induction, in *d*, per SD of EID.
 
-```{r checks}
-d$bot_pass <- grepl("\\blegs?\\b", d$bot_check, ignore.case = TRUE)   # passed if the answer names the leg
-fp <- aggregate(feedback_perception ~ condition, data = d, FUN = function(x) sprintf("%.2f (%.2f)", mean(x), sd(x)))
-kable(data.frame(Condition = levels(d$condition),
-                 `Bot check passed (%)` = round(100 * tapply(d$bot_pass, d$condition, mean), 1),
-                 `Feedback perception, M (SD)` = fp$feedback_perception[match(levels(d$condition), fp$condition)],
-                 check.names = FALSE),
-      row.names = FALSE,
-      caption = "Bot check and feedback perception (1 = extremely bad, 7 = extremely good). Empty = the N/A option")
-```
+**Decision rules.** Each test was judged by the position of its 95% CI relative to zero and to the smallest effect size of interest (SESOI), *d* = 0.30 for MC1 to MC3 and H1 to H3 and *b* = 0.22 for H4. The CIs were not corrected for multiple tests. Each of H1 to H3 was interpreted only if its manipulation check was supported (MC1 for H1, MC2 for H2, MC3 for H3). The exploratory analyses report the estimate and its CI without a decision.
 
-# Models
+| Prediction | Supported | Not supported | Inconclusive |
+|---|---|---|---|
+| raises (MC1, MC2, H1, H4) | whole CI above 0 and upper limit above SESOI | whole CI below SESOI | otherwise |
+| lowers (H2) | whole CI below 0 and lower limit below −SESOI | whole CI above −SESOI | otherwise |
+| does not raise (MC3) | whole CI below SESOI | whole CI above SESOI | otherwise |
+| does not lower (H3) | whole CI above −SESOI | whole CI below −SESOI | otherwise |
 
 ```{r models}
-z <- function(x) as.numeric(scale(x))
-d$guilt_exp_z    <- z(d$guilt_exp)       # z-scored across all participants,
-d$antmood_exp_z  <- z(d$antmood_exp)     # so every condition coefficient is a Cohen's d
-d$repair_motiv_z <- z(d$repair_motiv)
-d$eid_z          <- z(d$eid)
+# Divide each outcome by its pooled within-group SD (the residual SD of outcome ~ condition)
+for (v in c("guilt_exp", "antmood_exp", "repair_motiv"))
+  d[[paste0(v, "_d")]] <- d[[v]] / sigma(lm(d[[v]] ~ d$condition))
+d$eid_z   <- as.numeric(scale(d$eid))
 d$gender  <- relevel(factor(d$gender), ref = "man")
-d$guilt   <- as.numeric(d$cond >= 2)     # 1 = guilt induction (guilt induction only, neutral, relief)
-d$relief  <- as.numeric(d$cond == 4)     # 1 = relief promise
-d$neutral <- as.numeric(d$cond == 3)     # 1 = neutral promise
+d$guilt   <- as.numeric(d$cond >= 2)   # guilt induction (conditions 2 to 4)
+d$relief  <- as.numeric(d$cond == 4)
+d$neutral <- as.numeric(d$cond == 3)
 
-pair <- function(a, b) subset(d, cond %in% c(a, b))   # only the two conditions compared
+# One two-condition model: estimate and 95% CI of the condition term
 covs <- "+ eid + gender + age + edu + pol"
-f    <- function(lhs, x, cov = TRUE) as.formula(paste(lhs, "~", x, if (cov) covs else ""))
+fit <- function(y, x, a, b, cov = FALSE, data = d) {
+  m <- lm(as.formula(paste(y, "~", x, if (cov) covs)), data = subset(data, cond %in% c(a, b)))
+  c(d = coef(m)[[x]], lo = confint(m)[x, 1], hi = confint(m)[x, 2])
+}
 
-# Manipulation checks, no covariates
-m_mc1 <- lm(f("guilt_exp_z",   "guilt",   FALSE), data = pair(1, 2))   # guilt induction only vs control
-m_mc2 <- lm(f("antmood_exp_z", "relief",  FALSE), data = pair(2, 4))   # relief promise vs guilt induction only
-m_mc3 <- lm(f("antmood_exp_z", "neutral", FALSE), data = pair(2, 3))   # neutral promise vs guilt induction only
-# Hypotheses, with covariates
-m_h1  <- lm(f("repair_motiv_z", "guilt"),   data = pair(1, 2))
-m_h2  <- lm(f("repair_motiv_z", "relief"),  data = pair(2, 4))
-m_h3  <- lm(f("repair_motiv_z", "neutral"), data = pair(2, 3))
-# Sensitivity analysis S1, hypotheses without covariates
-s_h1  <- lm(f("repair_motiv_z", "guilt",   FALSE), data = pair(1, 2))
-s_h2  <- lm(f("repair_motiv_z", "relief",  FALSE), data = pair(2, 4))
-s_h3  <- lm(f("repair_motiv_z", "neutral", FALSE), data = pair(2, 3))
-# Exploratory analyses
-m_e1  <- lm(f("repair_motiv_z", "relief"),        data = pair(3, 4))   # relief vs neutral promise
-m_e2  <- lm(f("antmood_exp_z",  "relief", FALSE), data = pair(3, 4))
-m_e3  <- lm(guilt_exp_z ~ guilt * eid_z, data = d)                      # all conditions
-
-# Estimate and 95% CI of one term
-est_ci <- function(m, term) c(est = unname(coef(m)[term]), lo = confint(m)[term, 1], hi = confint(m)[term, 2])
-
-# Decision rule (Table 1). For "lowers" and "does not lower" the CI is flipped in sign,
-# so the rule for "raises" and "does not raise" applies.
-decide <- function(pred, lo, hi) {
+# Decision rules. "lowers" and "does not lower" are mirrored to "raises" and "does not raise".
+decide <- function(pred, lo, hi, s) {
   if (pred %in% c("lowers", "does not lower")) { t <- -hi; hi <- -lo; lo <- t }
-  if (pred %in% c("does not raise", "does not lower")) {
-    if (hi < sesoi) return("supported")
-    if (lo > sesoi) return("not supported")
-    return("inconclusive")
-  }
-  if (lo > 0 & hi > sesoi) return("supported")
-  if (hi < sesoi)          return("not supported")
-  "inconclusive"
+  if (pred %in% c("does not raise", "does not lower"))
+    return(if (hi < s) "supported" else if (lo > s) "not supported" else "inconclusive")
+  if (lo > 0 & hi > s) "supported" else if (hi < s) "not supported" else "inconclusive"
 }
 
-verdicts <- function(models) {
-  tab <- data.frame(
-    Test       = c("MC1", "MC2", "MC3", "H1", "H2", "H3"),
-    Comparison = c("guilt induction only vs. control", "relief promise vs. guilt induction only",
-                   "neutral promise vs. guilt induction only", "guilt induction only vs. control",
-                   "relief promise vs. guilt induction only", "neutral promise vs. guilt induction only"),
-    Prediction = c("raises", "raises", "does not raise", "raises", "lowers", "does not lower"))
-  terms <- c("guilt", "relief", "neutral", "guilt", "relief", "neutral")
-  est <- t(mapply(est_ci, models, terms))
-  tab$d  <- est[, "est"]; tab$lo <- est[, "lo"]; tab$hi <- est[, "hi"]
-  tab$Decision <- mapply(decide, tab$Prediction, tab$lo, tab$hi)
-  tab$Interpreted <- c("", "", "",
-                       ifelse(tab$Decision[1:3] == "supported", "yes", paste0("no, MC", 1:3, " not supported")))
-  tab
+# The six two-condition tests (conditions: 1 control, 2 guilt induction only, 3 neutral, 4 relief)
+tests <- data.frame(
+  Test       = c("MC1", "MC2", "MC3", "H1", "H2", "H3"),
+  Outcome    = c("guilt_exp_d", "antmood_exp_d", "antmood_exp_d", rep("repair_motiv_d", 3)),
+  Term       = c("guilt", "relief", "neutral", "guilt", "relief", "neutral"),
+  a          = c(2, 4, 3, 2, 4, 3), b = c(1, 2, 2, 1, 2, 2),
+  Covariates = c(FALSE, FALSE, FALSE, TRUE, TRUE, TRUE),
+  Prediction = c("raises", "raises", "does not raise", "raises", "lowers", "does not lower"))
+
+run <- function(data = d, cov = tests$Covariates) {
+  est <- t(mapply(function(y, x, a, b, cv) fit(y, x, a, b, cv, data),
+                  tests$Outcome, tests$Term, tests$a, tests$b, cov))
+  out <- data.frame(Test = tests$Test, Prediction = tests$Prediction, est, row.names = NULL)
+  out$Decision <- mapply(decide, out$Prediction, out$lo, out$hi, sesoi)
+  out
 }
-show <- function(tab) {
-  out <- tab
-  out$`95% CI` <- sprintf("[%.2f, %.2f]", tab$lo, tab$hi)
-  out$d <- sprintf("%.2f", tab$d)
-  out[, setdiff(names(out), c("lo", "hi"))]
+show <- function(x) {   # estimate and CI as text for the tables
+  x$d <- f2(x$d); x$lo <- sprintf("[%s, %s]", f2(x$lo), f2(as.numeric(x$hi)))
+  names(x)[names(x) == "lo"] <- "95% CI"
+  x[, names(x) != "hi"]
 }
 
-main <- verdicts(list(m_mc1, m_mc2, m_mc3, m_h1, m_h2, m_h3))
-sens <- verdicts(list(m_mc1, m_mc2, m_mc3, s_h1, s_h2, s_h3))
-sens$`Same conclusion` <- ifelse(sens$Decision == main$Decision, "yes", "no")
+main <- run()
+main$Interpreted <- c("", "", "", ifelse(main$Decision[1:3] == "supported", "yes", "no"))
+
+# H4: all participants, unadjusted
+m_h4 <- lm(guilt_exp_d ~ guilt * eid_z, data = d)
+h4 <- data.frame(Test = "H4", Prediction = "raises", d = coef(m_h4)[["guilt:eid_z"]],
+                 lo = confint(m_h4)["guilt:eid_z", 1], hi = confint(m_h4)["guilt:eid_z", 2])
+h4$Decision <- decide("raises", h4$lo, h4$hi, sesoi_h4)
+
+# Sensitivity: S1 without bot-check failures, S2 without covariates
+s1 <- run(data = subset(d, bot_pass))[4:6, ]
+s2 <- run(cov = rep(FALSE, 6))[4:6, ]
+sens <- rbind(cbind(Analysis = "S1", s1), cbind(Analysis = "S2", s2))
+sens$`Same as main` <- ifelse(sens$Decision == rep(main$Decision[4:6], 2), "yes", "no")
+
+# Exploratory: relief promise vs. neutral promise
+expl <- rbind(E1 = fit("repair_motiv_d", "relief", 4, 3, cov = TRUE),
+              E2 = fit("antmood_exp_d",  "relief", 4, 3))
+
+r <- function(t) main[main$Test == t, ]   # one row of the main results
 ```
 
 # Manipulation checks
 
-The guilt induction should raise experienced guilt (MC1). After the guilt induction, the relief promise should raise anticipated mood (MC2) and the neutral promise should leave it unchanged (MC3).
-
-```{r mc}
-mc <- show(main[1:3, ])
-kable(mc[, c("Test", "Comparison", "Prediction", "d", "95% CI", "Decision")], row.names = FALSE,
-      caption = "Manipulation checks (Cohen's d, unadjusted models)")
+```{r mc-table}
+kable(show(main[1:3, c("Test", "Prediction", "d", "lo", "hi", "Decision")]), row.names = FALSE,
+      caption = "Table 4. Manipulation checks (Cohen's d, unadjusted models)")
 ```
+
+**MC1.** Compared with control, the guilt induction changed experienced guilt by `r apa(r("MC1")$d, r("MC1")$lo, r("MC1")$hi)`. MC1 was `r r("MC1")$Decision`.
+
+**MC2.** After the guilt induction, the relief promise changed anticipated mood by `r apa(r("MC2")$d, r("MC2")$lo, r("MC2")$hi)`. MC2 was `r r("MC2")$Decision`.
+
+**MC3.** After the guilt induction, the neutral promise changed anticipated mood by `r apa(r("MC3")$d, r("MC3")$lo, r("MC3")$hi)`. MC3 was `r r("MC3")$Decision`.
+
+**Feedback perception.** Feedback perception was a descriptive manipulation check of the feedback. In the three conditions with the guilt induction, participants rated the carbon footprint of the company at *M* = `r f2(mean(d$feedback_perception[d$cond >= 2], na.rm = TRUE))`, *SD* = `r f2(sd(d$feedback_perception[d$cond >= 2], na.rm = TRUE))`, on the scale from 1 (*extremely bad*) to 7 (*extremely good*) (Table 3).
 
 # Hypotheses
 
-Each hypothesis is interpreted only if its manipulation check was supported.
-
-```{r hyp}
-hy <- show(main[4:6, ])
-kable(hy[, c("Test", "Comparison", "Prediction", "d", "95% CI", "Decision", "Interpreted")], row.names = FALSE,
-      caption = "Hypotheses (Cohen's d, models with covariates)")
+```{r h-table}
+kable(show(main[4:6, ]), row.names = FALSE,
+      caption = "Table 5. H1 to H3 (Cohen's d, models with covariates). Interpreted = its manipulation check was supported")
 ```
 
-```{r forest, fig.height = 3.8}
-fd <- main
-fd$Test <- factor(fd$Test, levels = rev(fd$Test))
-ggplot(fd, aes(d, Test, colour = Decision)) +
-  annotate("rect", xmin = -sesoi, xmax = sesoi, ymin = -Inf, ymax = Inf, fill = "grey92") +
-  geom_vline(xintercept = 0, colour = "grey40") +
-  geom_vline(xintercept = c(-sesoi, sesoi), linetype = "dashed", colour = "grey40") +
-  geom_pointrange(aes(xmin = lo, xmax = hi), size = 0.5) +
-  scale_colour_manual(values = c("supported" = "#708238", "not supported" = "#B7472A",
-                                 "inconclusive" = "#D4A017"), drop = FALSE) +
-  labs(x = "Cohen's d with 95% CI (shaded band = smaller than the SESOI)", y = NULL, colour = NULL,
-       title = "Manipulation checks and hypotheses")
+**H1.** Compared with control, the guilt induction changed mood repair motivation by `r apa(r("H1")$d, r("H1")$lo, r("H1")$hi)`. H1 was `r r("H1")$Decision`.
+
+**H2.** After the guilt induction, the relief promise changed mood repair motivation by `r apa(r("H2")$d, r("H2")$lo, r("H2")$hi)`. H2 was `r r("H2")$Decision`.
+
+**H3.** After the guilt induction, the neutral promise changed mood repair motivation by `r apa(r("H3")$d, r("H3")$lo, r("H3")$hi)`. H3 was `r r("H3")$Decision`.
+
+```{r h4-table}
+kable(show(h4), row.names = FALSE, col.names = c("Test", "Prediction", "b", "95% CI", "Decision"),
+      caption = "Table 6. H4, interaction of the guilt induction with EID (b, unadjusted model)")
 ```
 
-# Sensitivity analysis
+**H4.** Per SD of environmental self-identity, the effect of the guilt induction on experienced guilt changed by `r apa(h4$d, h4$lo, h4$hi, "b")`. H4 was `r h4$Decision`.
 
-S1 repeats H1 to H3 without covariates and shows whether any conclusion depends on them.
+# Sensitivity analyses
 
-```{r sens}
-ss <- show(sens[4:6, ])
-kable(ss[, c("Test", "d", "95% CI", "Decision", "Same conclusion")], row.names = FALSE,
-      caption = "S1, hypotheses without covariates")
+S1 repeated H1 to H3 in the `r sum(d$bot_pass)` participants who passed the bot check. S2 repeated H1 to H3 in all participants without covariates. Both used the same pooled within-group SD as the main models.
+
+```{r sens-table}
+kable(show(sens), row.names = FALSE,
+      caption = "Table 7. Sensitivity analyses of H1 to H3 (Cohen's d)")
 ```
+
+S1 reached the same decision as the main analysis for `r sum(sens$"Same as main"[sens$Analysis == "S1"] == "yes")` of 3 hypotheses, and S2 for `r sum(sens$"Same as main"[sens$Analysis == "S2"] == "yes")` of 3.
 
 # Exploratory analyses
 
-The exploratory analyses report the estimate and its 95% CI without a verdict. E1 and E2 compare the two promise conditions directly, which holds the promise of pictures constant. E3 asks whether people with a stronger environmental self-identity feel guiltier after the guilt induction. Our reanalysis of Hurst and Sintov (2022, Study 2) found an interaction of *b* = 0.29, 95% CI [0.12, 0.45], with both variables z-scored.
+E1 and E2 compared the relief promise with the neutral promise, which holds the promise of pictures constant. They report the estimate and its CI without a decision.
 
-```{r expl}
-ex <- rbind(est_ci(m_e1, "relief"), est_ci(m_e2, "relief"), est_ci(m_e3, "guilt:eid_z"))
-kable(data.frame(Analysis   = c("E1", "E2", "E3"),
-                 Comparison = c("relief promise vs. neutral promise", "relief promise vs. neutral promise",
-                                "all four conditions"),
-                 Outcome    = c("mood repair motivation", "anticipated mood", "experienced guilt"),
-                 Term       = c("relief promise (d)", "relief promise (d)",
-                                "guilt induction x environmental self-identity (b, both z-scored)"),
-                 Estimate   = sprintf("%.2f", ex[, "est"]),
-                 `95% CI`   = sprintf("[%.2f, %.2f]", ex[, "lo"], ex[, "hi"]), check.names = FALSE),
-      row.names = FALSE, caption = "Exploratory analyses (estimates only)")
+```{r expl-table}
+kable(data.frame(Analysis = rownames(expl),
+                 Outcome = c("mood repair motivation (with covariates)", "anticipated mood"),
+                 d = f2(expl[, "d"]),
+                 `95% CI` = sprintf("[%s, %s]", f2(expl[, "lo"]), f2(expl[, "hi"])), check.names = FALSE),
+      row.names = FALSE, caption = "Table 8. Exploratory analyses, relief promise vs. neutral promise (Cohen's d)")
 ```
 
-```{r e3-plot, fig.height = 3.6}
-ggplot(d, aes(eid, guilt_exp, colour = factor(guilt, labels = c("Control", "Guilt induction")))) +
-  geom_jitter(width = 0.08, height = 0.08, alpha = 0.25, size = 1) +
-  geom_smooth(method = "lm", se = TRUE, formula = y ~ x) +
-  scale_colour_manual(values = c("Control" = "#6B4226", "Guilt induction" = "#B7472A")) +
-  labs(x = "Environmental self-identity (1-7)", y = "Experienced guilt (1-5)", colour = NULL,
-       title = "E3: guilt by environmental self-identity") +
-  theme(legend.position = "top")
-```
+**E1.** Compared with the neutral promise, the relief promise changed mood repair motivation by `r apa(expl["E1", "d"], expl["E1", "lo"], expl["E1", "hi"])`.
+
+**E2.** Compared with the neutral promise, the relief promise changed anticipated mood by `r apa(expl["E2", "d"], expl["E2", "lo"], expl["E2", "hi"])`.
 
 # Saved results
 
 ```{r save}
-write.csv(main, file.path(out_dir, "study1_results.csv"), row.names = FALSE)
-write.csv(sens, file.path(out_dir, "study1_results_sensitivity.csv"), row.names = FALSE)
-write.csv(data.frame(Analysis = c("E1", "E2", "E3"), round(ex, 3)),
-          file.path(out_dir, "study1_results_exploratory.csv"), row.names = FALSE)
+write.csv(rbind(main[, 1:6], h4), file.path(here, "study1_results.csv"), row.names = FALSE)   # H4: column d holds b
+write.csv(sens, file.path(here, "study1_results_sensitivity.csv"), row.names = FALSE)
+write.csv(data.frame(Analysis = rownames(expl), expl), file.path(here, "study1_results_exploratory.csv"), row.names = FALSE)
 ```
 
-The results are saved in `study1_results.csv`, `study1_results_sensitivity.csv`, and `study1_results_exploratory.csv` in the folder of this report.
+The results are saved in `study1_results.csv`, `study1_results_sensitivity.csv` and `study1_results_exploratory.csv` in the folder of this report.
 
-# Session information
+# Software
 
 ```{r session}
 sessionInfo()

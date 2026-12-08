@@ -1,7 +1,0 @@
-"Test","Comparison","Prediction","d","lo","hi","Decision","Interpreted"
-"MC1","guilt induction only vs. control","raises",1.32905430052219,1.20469586561822,1.45341273542616,"supported",""
-"MC2","relief promise vs. guilt induction only","raises",0.866542588342879,0.702785952803668,1.03029922388209,"supported",""
-"MC3","neutral promise vs. guilt induction only","does not raise",0.144067985930461,-0.0277034101628553,0.315839382023778,"inconclusive",""
-"H1","guilt induction only vs. control","raises",0.389787139445071,0.228904475949072,0.550669802941071,"supported","yes"
-"H2","relief promise vs. guilt induction only","lowers",-0.426692671583496,-0.596583449249763,-0.256801893917229,"supported","yes"
-"H3","neutral promise vs. guilt induction only","does not lower",-0.093811912984445,-0.26121239614541,0.0735885701765196,"supported","no, MC3 not supported"

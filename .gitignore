@@ -11,6 +11,3 @@ Rplots.pdf
 # PROCESS for R may not be redistributed
 process.R
 
-# Figures of the GitHub version of the Study 1 report
-!study_1/study1_analysis_files/
-!study_1/study1_power_files/
