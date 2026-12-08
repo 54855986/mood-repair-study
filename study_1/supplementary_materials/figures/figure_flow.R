@@ -36,7 +36,7 @@ txt  <- function(xc, y, s, bold = FALSE, size = 10, just = "centre", col = "blac
             gp = gpar(fontsize = size, col = col, fontface = if (bold) "bold" else "plain"))
 
 # Column headings
-heads <- c("Control", "Guilt induction\nonly", "Neutral promise", "Relief promise")
+heads <- c("Control", "Guilt manipulation\nonly", "Neutral promise", "Relief promise")
 for (i in 1:4) txt(x[i], 0.945, heads[i], bold = TRUE, size = 9.5)
 
 # Rows shared by all conditions
@@ -51,7 +51,7 @@ full(11, "Debriefing")
 
 # Row 4: feedback
 box(x[1], 4, "No feedback", empty = TRUE)
-s <- span(2, 4); box(s[1], 4, "Guilt induction (negative carbon feedback, 20 s minimum)", width = s[2])
+s <- span(2, 4); box(s[1], 4, "Guilt manipulation (negative carbon feedback, 20 s minimum)", width = s[2])
 
 # Row 6: promise
 s <- span(1, 2); box(s[1], 6, "No promise", width = s[2], empty = TRUE)
@@ -64,7 +64,7 @@ box(x[3], 10, "Choice of the most\nneutral of 4 pictures")
 box(x[4], 10, "Choice of the most\npleasant of 4 pictures")
 
 # Legend
-txt(0.035, 0.035, "Shaded = outcome. Dashed = nothing shown. About 250 per condition.\nThe control and guilt induction only conditions follow Hurst and Sintov (2022, Study 2) up to the guilt and pride ratings.",
+txt(0.035, 0.035, "Shaded = outcome. Dashed = nothing shown. About 250 per condition.\nThe control and guilt manipulation only conditions follow Hurst and Sintov (2022, Study 2) up to the guilt and pride ratings.",
     size = 7.5, just = "left", col = "grey30")
 
 dev.off()

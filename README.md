@@ -14,8 +14,8 @@ This repository contains the analysis code, the power simulation, and the result
 | `study_1/analysis/power_analysis/` | **[`study1_power.md`](study_1/analysis/power_analysis/study1_power.md)** | **The power analysis report, readable on GitHub** |
 | | `study1_power.qmd` | The power analysis code (Quarto). It computes the power and renders the report |
 | | `study1_power_results.csv`, `study1_power_h4_results.csv` | Results of the power simulation (5,000 simulated studies per setting) |
-| `study_1/analysis/reanalysis_hurst_sintov_study_2/` | `reanalysis_hurst_sintov_2022.R` | Reanalysis of the original data of Hurst and Sintov (2022, Study 2) |
-| | `reanalysis_results.csv` | Results of the reanalysis |
+| `study_1/analysis/reanalysis_hurst_sintov_study_2/` | **[`reanalysis_hurst_sintov_2022.md`](study_1/analysis/reanalysis_hurst_sintov_study_2/reanalysis_hurst_sintov_2022.md)** | **The reanalysis report of the original data of Hurst and Sintov (2022, Study 2), readable on GitHub** |
+| | `reanalysis_hurst_sintov_2022.qmd` | The reanalysis code (Quarto). It computes the results and renders the report. The original data are not included |
 | `study_1/supplementary_materials/tables/` | `table1_design.md` | Table 1, the design table (questions, hypotheses, sampling, analyses, interpretations) |
 | | `table2_deviations.md` | Table 2, the deviations from Hurst and Sintov (2022, Study 2) |
 | `study_1/supplementary_materials/figures/` | `figure_flow.png` | Figure 1, the order of the survey steps in the four conditions |
@@ -23,7 +23,7 @@ This repository contains the analysis code, the power simulation, and the result
 
 ## Viewing the Results
 
-Open [`study1_analysis.md`](study_1/analysis/main_analysis/study1_analysis.md) (the analysis) and [`study1_power.md`](study_1/analysis/power_analysis/study1_power.md) (the power analysis) on GitHub. Each report shows the text and the tables. The code is folded under "Show the code".
+Open [`study1_analysis.md`](study_1/analysis/main_analysis/study1_analysis.md) (the analysis), [`study1_power.md`](study_1/analysis/power_analysis/study1_power.md) (the power analysis) and [`reanalysis_hurst_sintov_2022.md`](study_1/analysis/reanalysis_hurst_sintov_study_2/reanalysis_hurst_sintov_2022.md) (the reanalysis) on GitHub. Each report shows the text and the tables. The code is folded under "Show the code".
 
 ## Running the Code
 
@@ -31,7 +31,7 @@ The analyses run in R (version 4.5 or later).
 
 1. Install the R packages `knitr` and `rmarkdown`. The reanalysis also needs `effectsize`.
 2. **Study 1.** Open `study1_analysis.qmd` or `study1_power.qmd` in RStudio and click **Render**. The power report reads the saved simulation results and renders in a few seconds. To rerun the power simulation, set `rerun <- TRUE` in `study1_power.qmd`.
-3. **Reanalysis.** The reanalysis uses PROCESS for R (Hayes). Download it from https://www.processmacro.org. PROCESS is not included here, because its license does not allow redistribution.
+3. **Reanalysis.** Hurst and Sintov shared their raw data with us on request. The data are not public, and this repository does not contain them. The report shows only results computed from the data, no individual responses. To rerun the reanalysis, obtain the data file from the authors and set `data_file` in `reanalysis_hurst_sintov_2022.qmd`. The reanalysis also uses PROCESS for R (Hayes). Download it from https://www.processmacro.org and set `process_file`. PROCESS is not included here, because its license does not allow redistribution.
 
 ## Original Study
 

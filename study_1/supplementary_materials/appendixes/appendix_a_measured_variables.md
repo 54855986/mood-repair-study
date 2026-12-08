@@ -47,7 +47,7 @@ All participants rated the three items after the demographic questions and befor
 
 ## **Filler Task**
 
-All participants completed a filler task of five remote associates triads after the environmental self-identity items and before the cover story of the guilt induction (Appendix B), as in Hurst and Sintov (2022, Study 2). An instruction page came first. The five triads then appeared in random order. Above each triad, the survey repeated the instruction, with its first paragraph in grey italic text. Participants typed their answer to each triad in a text box. The answers were not analyzed.
+All participants completed a filler task of five remote associates triads after the environmental self-identity items and before the cover story of the guilt manipulation (Appendix B), as in Hurst and Sintov (2022, Study 2). An instruction page came first. The five triads then appeared in random order. Above each triad, the survey repeated the instruction, with its first paragraph in grey italic text. Participants typed their answer to each triad in a text box. The answers were not analyzed.
 
 **Instruction.**
 
@@ -66,14 +66,14 @@ All participants completed a filler task of five remote associates triads after 
 
 ## **Experienced Guilt and Experienced Pride**
 
-All participants rated the six items on one page, in random order. Participants in the control condition rated them right after the vote. Participants in the guilt induction only, neutral promise, and relief promise conditions rated them right after the feedback (Appendix B). The instruction differed between the control condition and the three conditions with the guilt induction.
+All participants rated the six items on one page, in random order. Participants in the control condition rated them right after the vote. Participants in the guilt manipulation only, neutral promise, and relief promise conditions rated them right after the feedback (Appendix B). The instruction differed between the control condition and the three conditions with the guilt manipulation.
 
 **Instruction, Control Condition.**
 
 > Please use the following scale to rate the extent to which you are **currently experiencing** each of the following emotions.  
 > To what extent do **you currently feel**:
 
-**Instruction, Guilt Induction Only, Neutral Promise, and Relief Promise Conditions.**
+**Instruction, Guilt Manipulation Only, Neutral Promise, and Relief Promise Conditions.**
 
 > Please use the following scale to rate the extent to which you are **currently experiencing** each of the following emotions after supporting [Company A or Company B], which is **more wasteful, carbon heavy and unsustainable** than other similar companies.  
 > To what extent do **you currently feel**:
@@ -95,7 +95,7 @@ The company named in the instruction was the company the participant had voted f
 
 ## **Mood Repair Motivation**
 
-All participants rated the five items of Wood et al. (2009, Study 1) on the 7-point scale of Cortes et al. (2019, Study 1). In the control and guilt induction only conditions, the items came right after the experienced guilt and pride items. In the neutral and relief promise conditions, the items came right after the promise (Appendix B). The five items appeared on one page, in random order. Participants answered each item in a drop-down list.
+All participants rated the five items of Wood et al. (2009, Study 1) on the 7-point scale of Cortes et al. (2019, Study 1). In the control and guilt manipulation only conditions, the items came right after the experienced guilt and pride items. In the neutral and relief promise conditions, the items came right after the promise (Appendix B). The five items appeared on one page, in random order. Participants answered each item in a drop-down list.
 
 **Instruction.**
 
@@ -115,7 +115,7 @@ All participants rated the five items of Wood et al. (2009, Study 1) on the 7-po
 
 ## **Anticipated Mood**
 
-The two items were adapted from Batson et al. (1989, Study 1), who asked how participants expected to feel while and right after watching a video. In Study 1, the control and guilt induction only conditions expected no pictures. The items therefore asked about the rest of the survey, with the same wording in all four conditions. All participants rated the two items right after the mood repair motivation items. The two items appeared on one page, in the order below. Participants answered each item in a drop-down list.
+The two items were adapted from Batson et al. (1989, Study 1), who asked how participants expected to feel while and right after watching a video. In Study 1, the control and guilt manipulation only conditions expected no pictures. The items therefore asked about the rest of the survey, with the same wording in all four conditions. All participants rated the two items right after the mood repair motivation items. The two items appeared on one page, in the order below. Participants answered each item in a drop-down list.
 
 **Instruction.**
 
@@ -132,7 +132,7 @@ The two items were adapted from Batson et al. (1989, Study 1), who asked how par
 
 ## **Feedback Perception**
 
-All participants answered the item right after the anticipated mood items. In the control and guilt induction only conditions, the debriefing followed. In the neutral and relief promise conditions, the picture task followed (Appendix B).
+All participants answered the item right after the anticipated mood items. In the control and guilt manipulation only conditions, the debriefing followed. In the neutral and relief promise conditions, the picture task followed (Appendix B).
 
 **Item.**
 

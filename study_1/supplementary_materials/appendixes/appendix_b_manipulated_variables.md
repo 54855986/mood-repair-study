@@ -2,11 +2,11 @@
 
 # **Manipulated Variables in Study 1**
 
-This appendix gives the exact wording of the two manipulations in Study 1, the guilt induction and the promise, in the order in which the pages appeared in the survey. It also gives the picture task that ended the study in the neutral and relief promise conditions. Text in bold appeared in bold in the survey.
+This appendix gives the exact wording of the two manipulations in Study 1, the guilt manipulation and the promise, in the order in which the pages appeared in the survey. It also gives the picture task that ended the study in the neutral and relief promise conditions. Text in bold appeared in bold in the survey.
 
-## **Guilt Induction**
+## **Guilt Manipulation**
 
-The guilt induction followed Hurst and Sintov (2022, Study 2). All participants read the cover story, read the mission statements, and voted, right after the filler task. Only participants in the guilt induction only, neutral promise, and relief promise conditions then read the feedback.
+The guilt manipulation followed Hurst and Sintov (2022, Study 2). All participants read the cover story, read the mission statements, and voted, right after the filler task. Only participants in the guilt manipulation only, neutral promise, and relief promise conditions then read the feedback.
 
 ### ***Cover Story***
 
@@ -43,14 +43,14 @@ All participants voted for one of the two companies.
 
 ### ***Feedback***
 
-Participants in the guilt induction only, neutral promise, and relief promise conditions read the feedback right after the vote. The company named in the feedback was the company the participant had voted for. The page stayed on screen for at least 20 seconds before participants could continue. Participants in the control condition read no feedback and continued from the vote directly to the experienced guilt and pride items (Appendix A).
+Participants in the guilt manipulation only, neutral promise, and relief promise conditions read the feedback right after the vote. The company named in the feedback was the company the participant had voted for. The page stayed on screen for at least 20 seconds before participants could continue. Participants in the control condition read no feedback and continued from the vote directly to the experienced guilt and pride items (Appendix A).
 
 > You chose to support [Company A or Company B]. This company has a bigger carbon footprint than many other companies of a similar size. Therefore, you chose to support a company that is more wasteful, carbon heavy and unsustainable than other similar companies.  
 > You will be able to advance to the next page after 20 seconds.
 
 ## **Promise**
 
-The promise was adapted from the anticipated mood enhancement procedure of Batson et al. (1989, Study 3). Participants in the neutral and relief promise conditions read the promise on two pages, right after the experienced guilt and pride items. Participants in the control and guilt induction only conditions read no promise.
+The promise was adapted from the anticipated mood enhancement procedure of Batson et al. (1989, Study 3). Participants in the neutral and relief promise conditions read the promise on two pages, right after the experienced guilt and pride items. Participants in the control and guilt manipulation only conditions read no promise.
 
 ### ***Page 1, Neutral and Relief Promise Conditions***
 
