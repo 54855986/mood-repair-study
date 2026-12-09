@@ -93,9 +93,26 @@ The company named in the instruction was the company the participant had voted f
 
 **Scoring.** Experienced guilt was the mean of Items 1 to 3. Experienced pride was the mean of Items 4 to 6.
 
+## **Anticipated Mood**
+
+The two items were adapted from Batson et al. (1989, Study 1), who asked how participants expected to feel while and right after watching a video. In Study 1, the control and guilt manipulation only conditions expected no pictures. The items therefore asked about the rest of the survey, with the same wording in all four conditions. In the control and guilt manipulation only conditions, the items came right after the experienced guilt and pride items. In the neutral and relief promise conditions, the items came right after the promise (Appendix B). The two items appeared on one page, in the order below. Participants answered each item in a drop-down list.
+
+**Instruction.**
+
+> Please think about the rest of this survey. How do you expect to feel? Choose the answer that best describes how you expect to feel.
+
+**Items.**
+
+1. How do you expect to feel **during** the rest of this survey?
+2. How do you expect to feel **at the end** of this survey?
+
+**Response Options.** 1 (*very depressed and sad*), 2 (*quite depressed and sad*), 3 (*moderately depressed and sad*), 4 (*slightly depressed and sad*), 5 (*neither sad nor happy*), 6 (*slightly happy and pleased*), 7 (*moderately happy and pleased*), 8 (*quite happy and pleased*), 9 (*very happy and pleased*). Batson et al. (1989, p. 925) reported only the labels of Points 1 and 9. We wrote the labels of Points 2 to 8.
+
+**Scoring.** Mean of the two items.
+
 ## **Mood Repair Motivation**
 
-All participants rated the five items of Wood et al. (2009, Study 1) on the 7-point scale of Cortes et al. (2019, Study 1). In the control and guilt manipulation only conditions, the items came right after the experienced guilt and pride items. In the neutral and relief promise conditions, the items came right after the promise (Appendix B). The five items appeared on one page, in random order. Participants answered each item in a drop-down list.
+All participants rated the five items of Wood et al. (2009, Study 1) on the 7-point scale of Cortes et al. (2019, Study 1). All participants rated the five items right after the anticipated mood items. The five items appeared on one page, in random order. Participants answered each item in a drop-down list.
 
 **Instruction.**
 
@@ -113,26 +130,9 @@ All participants rated the five items of Wood et al. (2009, Study 1) on the 7-po
 
 **Scoring.** Items 1 and 3 were reverse scored. The score was the mean of the five items, so that a higher score meant a stronger mood repair motivation.
 
-## **Anticipated Mood**
-
-The two items were adapted from Batson et al. (1989, Study 1), who asked how participants expected to feel while and right after watching a video. In Study 1, the control and guilt manipulation only conditions expected no pictures. The items therefore asked about the rest of the survey, with the same wording in all four conditions. All participants rated the two items right after the mood repair motivation items. The two items appeared on one page, in the order below. Participants answered each item in a drop-down list.
-
-**Instruction.**
-
-> Please think about the rest of this survey. How do you expect to feel? Choose the answer that best describes how you expect to feel.
-
-**Items.**
-
-1. How do you expect to feel **during** the rest of this survey?
-2. How do you expect to feel **at the end** of this survey?
-
-**Response Options.** 1 (*very depressed and sad*), 2 (*quite depressed and sad*), 3 (*moderately depressed and sad*), 4 (*slightly depressed and sad*), 5 (*neither sad nor happy*), 6 (*slightly happy and pleased*), 7 (*moderately happy and pleased*), 8 (*quite happy and pleased*), 9 (*very happy and pleased*). Batson et al. (1989, p. 925) reported only the labels of Points 1 and 9. We wrote the labels of Points 2 to 8.
-
-**Scoring.** Mean of the two items.
-
 ## **Feedback Perception**
 
-All participants answered the item right after the anticipated mood items. In the control and guilt manipulation only conditions, the debriefing followed. In the neutral and relief promise conditions, the picture task followed (Appendix B).
+All participants answered the item right after the mood repair motivation items. In the control and guilt manipulation only conditions, the debriefing followed. In the neutral and relief promise conditions, the picture task followed (Appendix B).
 
 **Item.**
 
