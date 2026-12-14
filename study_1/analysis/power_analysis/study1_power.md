@@ -4,11 +4,10 @@
 **Contents**
 
 1.  [Purpose](#purpose)
-2.  [Design and allocation](#design-and-allocation)
+2.  [Design](#design)
 3.  [Tests and decision rules](#tests-and-decision-rules)
 4.  [Effect sizes](#effect-sizes)
-5.  [Simulation of MC1 to MC3 and H1 to
-    H3](#simulation-of-mc1-to-mc3-and-h1-to-h3)
+5.  [Simulation](#simulation)
 6.  [Results](#results)
 7.  [Assumptions](#assumptions)
 8.  [Software](#software)
@@ -19,35 +18,48 @@
 This report shows how we determined the sample size. We estimated the
 power of the three manipulation checks (MC1 to MC3) and the three
 hypotheses (H1 to H3) by simulation. The exploratory analyses (E1 to E3)
-report an estimate and its CI without a decision, so they are not part
-of the power analysis. Power is the probability that a test is supported
-when the predicted effect is true. Our target was a power of at least
-.90 for every test. Our budget allowed about 1,000 participants.
+report an estimate and its 95% confidence interval (CI) without a
+decision, so they are not part of the power analysis. Power is the
+probability that a test is supported when its prediction is true. Our
+target was a power of at least .90 for every test. Our resources allowed
+us to recruit 1,000 participants.
 
-# Design and allocation
+# Design
 
-The design had four between-subjects conditions. LimeSurvey assigned
-each participant to one condition with probability 1/4 (simple
-randomization), so the size of each condition varied around N / 4.
+The design had four between-subjects conditions (Table 1). LimeSurvey
+assigned each participant to one condition with probability 1/4 (simple
+randomization), so the number of participants in each condition varied
+around N / 4, which is 250 at N = 1,000.
+
+**Table 1**
+
+*The Four Conditions*
 
 | Condition | Guilt manipulation | Promise after the guilt and pride ratings |
 |----|----|----|
 | Neutral control | none | none |
 | Guilt only | negative carbon feedback | none |
-| Guilt and Neutral promise | negative carbon feedback | neutral promise (pictures that leave mood unchanged) |
-| Guilt and Relief promise | negative carbon feedback | relief promise (pictures that make people feel very good) |
+| Guilt and Neutral promise | negative carbon feedback | neutral promise (the promise of neutral pictures) |
+| Guilt and Relief promise | negative carbon feedback | relief promise (the promise of very pleasant pictures) |
 
 # Tests and decision rules
 
 Each manipulation check and each of H1 to H3 compared two conditions of
-about 250 participants each. Each test combined two one-sided tests on
-the 95% confidence interval (CI) of the effect, a significance test
-against zero and an inferiority test against the smallest effect size of
-interest (SESOI; Lakens et al., 2018). Each one-sided test therefore had
-an alpha level of .025. For MC1, MC2, H1, and H2, a CI that lies wholly between zero and the SESOI
-shows an effect smaller than the SESOI, so the test is not supported.
-Every other result is inconclusive. The CIs were not corrected for
-multiple tests.
+about 250 participants each. We drew each conclusion from the 95% CI of
+the effect. Our approach combined an ordinary significance test with a
+one-sided equivalence (inferiority) test against the smallest effect
+size of interest (SESOI; Lakens et al., 2018). The significance test
+asked whether the effect differed from zero in the predicted direction,
+and the inferiority test asked whether the effect was smaller than the
+SESOI. The two tests together allowed three results, supported, not
+supported, and inconclusive. Table 2 gives the rules for these results
+for each manipulation check and each hypothesis. Because both one-sided
+tests used the 95% CI, each one-sided test had an alpha level of .025,
+uncorrected for multiple tests.
+
+**Table 2**
+
+*Tests and Decision Rules*
 
 | Test | Prediction | Comparison | Supported if | Not supported if |
 |----|----|----|----|----|
@@ -55,25 +67,63 @@ multiple tests.
 | MC2 | After the guilt manipulation, the relief promise raises anticipated mood. | Guilt and Relief promise vs. Guilt only | whole CI above 0 | whole CI below SESOI |
 | MC3 | After the guilt manipulation, the neutral promise does not raise anticipated mood. | Guilt and Neutral promise vs. Guilt only | whole CI below SESOI | whole CI above SESOI |
 | H1 | The guilt manipulation raises mood repair motivation. | Guilt only vs. Neutral control | whole CI above 0 | whole CI below SESOI |
-| H2 | After the guilt manipulation, the relief promise lowers mood repair motivation. | Guilt and Relief promise vs. Guilt only | whole CI below 0 | whole CI above −SESOI |
-| H3 | After the guilt manipulation, the neutral promise does not lower mood repair motivation. | Guilt and Neutral promise vs. Guilt only | whole CI above −SESOI | whole CI below −SESOI |
+| H2 | After the guilt manipulation, the relief promise lowers mood repair motivation. | Guilt and Relief promise vs. Guilt only | whole CI below 0 | whole CI above -SESOI |
+| H3 | After the guilt manipulation, the neutral promise does not lower mood repair motivation. | Guilt and Neutral promise vs. Guilt only | whole CI above -SESOI | whole CI below -SESOI |
+
+*Note.* CI = 95% confidence interval. SESOI = smallest effect size of
+interest, *d* = 0.30.
+
+A CI that meets neither rule is inconclusive. For MC1, MC2, H1, and H2,
+a CI that lies wholly between zero and the SESOI (for H2, between -SESOI
+and zero) meets both rules. Such a CI shows an effect smaller than the
+SESOI, so the test is not supported.
 
 # Effect sizes
 
-Every effect is a Cohen’s *d*, the raw effect divided by the standard
-deviation (SD) of the outcome pooled within the four conditions. The
-analysis report computes *d* in the same way.
+Every effect is a Cohen’s *d*, the difference between the means of the
+two compared conditions divided by the standard deviation (SD) of the
+outcome pooled within the four conditions. The analysis report divides
+by the same SD.
 
-**MC1 to MC3 and H1 to H3.** No earlier study measured mood repair
-motivation after this guilt manipulation, so no prior estimate existed
-for H1 to H3. We therefore set a resource-based SESOI. Our budget
-allowed about 1,000 participants, so each test compared two conditions
-of about 250 participants. We set the SESOI at *d* = 0.30, a round value
-that two conditions of 250 participants detect with a power of at least
-.90. We simulated every test with its true effect exactly at the SESOI.
-This is conservative for MC1, because our reanalysis of Hurst and Sintov
-(2022, Study 2) found a much larger effect of the guilt manipulation on
-experienced guilt, *d* = 1.30.
+No earlier study measured mood repair motivation after this guilt
+manipulation, so no prior estimate existed for H1 to H3. We therefore
+set a resource-based SESOI. Our resources allowed us to recruit 1,000
+participants, so each test compared two conditions of about 250
+participants. We set the SESOI at *d* = 0.30, a round value that two
+conditions of 250 participants detect with a power of at least .90. We
+simulated each predicted effect exactly at the SESOI. For MC1, the real
+power is therefore higher than the simulated power, because our
+reanalysis of Hurst and Sintov (2022, Study 2) found a much larger
+effect of the guilt manipulation on experienced guilt, *d* = 1.30.
+
+# Simulation
+
+**Data.** Each simulated study assigned N participants to the four
+conditions at random. It generated experienced guilt, anticipated mood,
+and mood repair motivation from normal distributions with an SD of 1 in
+every condition. The condition means made each predicted effect exactly
+as large as the SESOI and each predicted absence of an effect exactly 0
+(Table 3). The true effects were therefore +0.30 for MC1, MC2, and H1,
+-0.30 for H2, and 0 for MC3 and H3.
+
+**Table 3**
+
+*True Condition Means in the Simulated Studies*
+
+| Outcome | Neutral control | Guilt only | Guilt and Neutral promise | Guilt and Relief promise |
+|----|----|----|----|----|
+| Experienced guilt | 0 | +0.30 | +0.30 | +0.30 |
+| Mood repair motivation | 0 | +0.30 | +0.30 | 0 |
+| Anticipated mood | 0 | 0 | 0 | +0.30 |
+
+*Note.* Means in SD units. The SD was 1 in every condition.
+
+**Analysis.** Each simulated test computed the 95% CI of the difference
+between the means of its two conditions, with a t test that assumes
+equal SDs. It then applied its decision rule (Table 2). This CI equals
+the CI of the condition coefficient in an ordinary least squares
+regression without covariates. The Assumptions section lists how the
+simulations differed from the real study.
 
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -82,9 +132,15 @@ experienced guilt, *d* = 1.30.
 invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))   # prints Greek letters such as beta correctly
 library(knitr)
 library(ggplot2)
-theme_set(theme_minimal(base_size = 12) +
-            theme(text = element_text(colour = "black"), axis.text = element_text(colour = "black"),
-                  panel.grid.minor = element_blank()))
+# APA 7 style: sans-serif text in black, axis lines, no grid, no background, legend above the plot
+theme_set(theme_classic(base_size = 13, base_family = "sans") +
+            theme(text = element_text(colour = "black"), axis.text = element_text(colour = "black", size = 11),
+                  axis.line = element_line(colour = "black"), axis.ticks = element_line(colour = "black"),
+                  strip.background = element_blank(), strip.text = element_text(colour = "black", size = 12),
+                  legend.position = "top", legend.title = element_blank(),
+                  panel.spacing = unit(1.5, "lines"), plot.margin = margin(12, 16, 8, 8)))
+
+# Settings
 n_sims   <- 5000                            # simulated studies per setting
 n_tot    <- c(800, 900, 1000, 1100, 1200)   # total N compared (chosen: 1,000)
 sesoi    <- 0.30                            # SESOI of MC1 to MC3 and H1 to H3 (d)
@@ -94,41 +150,7 @@ rerun    <- FALSE                           # TRUE = simulate again (about one m
 # whether the report is rendered or its chunks are run in the console
 here <- if (isTRUE(getOption("knitr.in.progress"))) getwd() else
   dirname(rstudioapi::getSourceEditorContext()$path)
-```
 
-</details>
-
-# Simulation of MC1 to MC3 and H1 to H3
-
-**Data.** Each simulated study assigned N participants to the four
-conditions at random. It generated experienced guilt, anticipated mood
-and mood repair motivation from normal distributions with an SD of 1 in
-every condition. The condition means followed the predicted pattern at
-the SESOI.
-
-| Outcome | Neutral control | Guilt only | Guilt and Neutral promise | Guilt and Relief promise |
-|----|----|----|----|----|
-| Experienced guilt | 0 | +0.30 | +0.30 | +0.30 |
-| Mood repair motivation | 0 | +0.30 | +0.30 | 0 |
-| Anticipated mood | 0 | 0 | 0 | +0.30 |
-
-So the true effects were +0.30 for MC1, MC2 and H1, −0.30 for H2, and 0
-for MC3 and H3.
-
-**Analysis.** Each test compared its two conditions with the 95% CI of
-the mean difference and applied its decision rule. This CI equals the CI
-of the condition coefficient in an ordinary least squares regression on
-the two conditions.
-
-**Simplifications.** The covariates of H1 to H3 were left out.
-Covariates can only reduce the error variance, so the power of H1 to H3
-is slightly conservative. The three outcomes were independent of each
-other, which does not change the power of any single test.
-
-<details class="code-fold">
-<summary>Show the code</summary>
-
-``` r
 # Conditions: 1 Neutral control, 2 Guilt only, 3 Guilt and Neutral promise, 4 Guilt and Relief promise
 # 95% CI of the difference "condition a minus condition b" (equal-variance t test)
 ci <- function(y, cond, a, b) t.test(y[cond == a], y[cond == b], var.equal = TRUE)$conf.int
@@ -166,22 +188,30 @@ if (rerun || !file.exists(file_main)) {
   write.csv(do.call(rbind, lapply(n_tot, power_at)), file_main, row.names = FALSE)
 }
 power <- read.csv(file_main)
+
+# Numbers for the results text
+tests <- c("MC1", "MC2", "MC3", "H1", "H2", "H3")
+p1000 <- power[power$N == 1000, ]
+f <- function(x) sub("^0", "", sprintf("%.2f", x))   # .92 instead of 0.92
 ```
 
 </details>
 
 # Results
 
-<details class="code-fold">
-<summary>Show the code</summary>
+With a total sample of N = 1,000, about 250 participants per condition,
+each manipulation check and each of H1 to H3 had a power of at least .92
+at the SESOI of *d* = 0.30 (Table 4 and Figure 1). With 900
+participants, the lowest power was .88, below the target of .90. At N =
+1,000, H2 and H3 were both supported in .84 of the simulated studies.
+This joint power is lower than the power of each test alone, because
+both tests must be supported in the same simulated study.
 
-``` r
-kable(power, digits = 2,
-      col.names = c("Total N", "MC1", "MC2", "MC3", "H1", "H2", "H3", "H2 and H3"),
-      caption = "Table 1. Power of MC1 to MC3 and H1 to H3 at the SESOI, d = 0.30, by total N (5,000 simulated studies per row)")
-```
+We therefore planned a sample of 1,000 participants.
 
-</details>
+**Table 4**
+
+*Power by Total N*
 
 | Total N |  MC1 |  MC2 |  MC3 |   H1 |   H2 |   H3 | H2 and H3 |
 |--------:|-----:|-----:|-----:|-----:|-----:|-----:|----------:|
@@ -191,87 +221,53 @@ kable(power, digits = 2,
 |    1100 | 0.93 | 0.94 | 0.94 | 0.94 | 0.94 | 0.93 |      0.87 |
 |    1200 | 0.96 | 0.95 | 0.96 | 0.96 | 0.96 | 0.95 |      0.91 |
 
-Table 1. Power of MC1 to MC3 and H1 to H3 at the SESOI, d = 0.30, by
-total N (5,000 simulated studies per row)
+*Note.* Power at the SESOI, *d* = 0.30, from 5,000 simulated studies per
+row. H2 and H3 = both supported in the same simulated study.
 
-<details class="code-fold">
-<summary>Show the code</summary>
+**Figure 1**
 
-``` r
-tests <- c("MC1", "MC2", "MC3", "H1", "H2", "H3")
-long <- do.call(rbind, lapply(tests, function(t) data.frame(N = power$N, test = t, power = power[[t]])))
-long$test <- factor(long$test, levels = tests)
-ggplot(long, aes(N, power, colour = test)) +
-  geom_hline(yintercept = 0.90, linetype = "dashed", colour = "grey40") +
-  geom_hline(yintercept = 0.80, linetype = "dotted", colour = "grey40") +
-  geom_vline(xintercept = 1000, colour = "grey70") +
-  geom_line(linewidth = 0.8) + geom_point(size = 2) +
-  scale_colour_manual(values = c(MC1 = "#6B4226", MC2 = "#7D4E6D", MC3 = "#E07B39",
-                                 H1 = "#B7472A", H2 = "#708238", H3 = "#D4A017")) +
-  scale_x_continuous(breaks = n_tot, labels = format(n_tot, big.mark = ",")) +
-  scale_y_continuous(limits = c(0.5, 1), breaks = seq(0.5, 1, 0.1)) +
-  labs(x = "Total N", y = "Power", colour = NULL)
-```
+*Power by Total N*
 
-</details>
+![](study1_power_files/figure-commonmark/power-plot-1.png)
 
-![Figure 1. Power of MC1 to MC3 and H1 to H3 at the SESOI, d = 0.30, by
-total N. Dashed line = .90, dotted line = .80, grey vertical line = the
-planned N of
-1,000](study1_power_files/figure-commonmark/power-plot-1.png)
-
-<details class="code-fold">
-<summary>Show the code</summary>
-
-``` r
-p1000 <- power[power$N == 1000, ]
-f <- function(x) sub("^0", "", sprintf("%.2f", x))
-```
-
-</details>
-
-A simulation-based power analysis with 5,000 simulated studies per
-setting showed that a total sample of N = 1,000, about 250 participants
-per condition, gave a power of at least .92 for each manipulation check
-and each of H1 to H3 at the SESOI of *d* = 0.30 (Table 1). With 900
-participants, the lowest power was .88. H2 and H3 were both supported in
-.84 of the studies at N = 1,000. This joint power is lower than each
-power alone, because the two tests share the Guilt only condition.
-
-We therefore planned a sample of 1,000 participants.
+*Note.* One panel per test. Power at the SESOI, *d* = 0.30, from 5,000
+simulated studies per point. Dashed line = power of .90, the target.
+Grey vertical line = the planned N of 1,000.
 
 # Assumptions
 
-The simulations assumed normal outcomes. MC1 to MC3 and H1 to H3 assumed
-the same SD in every condition. The simulations assumed no exclusions.
-The analysis excludes only incomplete responses and second responses
-from the same Prolific ID, so the final sample may be slightly smaller
-than 1,000.
+The simulations differed from the real study in five ways.
+
+**Normal distributions.** The simulations drew experienced guilt,
+anticipated mood, and mood repair motivation from normal distributions.
+The real scores are means of rating items with a lowest and a highest
+possible value, so their distributions can only be close to normal.
+
+**Equal SDs.** The simulations gave each outcome an SD of 1 in every
+condition. In the real data, the SD of an outcome may differ between
+conditions. The real power can then differ from the simulated power.
+
+**No covariates.** The simulations left out the five covariates of H1 to
+H3. If the covariates are related to mood repair motivation, they reduce
+the error variance, so the real power of H1 to H3 is higher than the
+simulated power. If the covariates are unrelated to mood repair
+motivation, the power stays almost the same.
+
+**Independent outcomes.** The simulations drew the three outcomes
+independently of each other. In the real data, the outcomes may be
+correlated. Such a correlation does not change the power of any single
+test, because each test uses only one outcome.
+
+**No exclusions.** The simulations assumed that no participant was
+excluded. The analysis excludes incomplete responses and second
+responses from the same Prolific ID, so the final sample may be smaller
+than 1,000. The real power is then lower than the simulated power at N =
+1,000.
 
 # Software
 
-<details class="code-fold">
-<summary>Show the code</summary>
-
-``` r
-cat(R.version.string, "\n")
-```
-
-</details>
-
-    R version 4.5.2 (2025-10-31) 
-
-<details class="code-fold">
-<summary>Show the code</summary>
-
-``` r
-for (p in c("knitr", "ggplot2")) cat(p, as.character(packageVersion(p)), "\n")
-```
-
-</details>
-
-    knitr 1.51 
-    ggplot2 4.0.3 
+We used R version 4.5.2 (2025-10-31) with the packages knitr 1.51 and
+ggplot2 4.0.3.
 
 # References
 
