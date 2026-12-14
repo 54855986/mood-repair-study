@@ -43,7 +43,7 @@ Hurst, K. F., & Sintov, N. D. (2022). Guilt consistently motivates pro-environme
 
 ## Use of AI
 
-This project used Claude (Anthropic), an AI assistant, as a research assistant. Claude drafted R code for the power analysis, the main analysis and the reanalysis. Claude also tested the online survey, compared the survey with the appendices, and drafted and edited text in the appendices, the tables, and the reports. Ewa Duda designed the study, made every decision, and checked all code, results and text. Ewa Duda takes full responsibility for all content of this repository, including every part that Claude drafted. Claude appears as a contributor because some commits list Claude as a co-author.
+This project used Claude (Anthropic), an AI assistant, as a research assistant. Claude drafted R code for the power analysis, the main analysis and the reanalysis. Claude also tested the online survey, compared the survey with the appendices, and drafted and edited text in the appendices, the tables, and the reports. Ewa Duda designed the study, made every decision, and checked all code, results and text. Ewa Duda takes full responsibility for all content of this repository, including every part that Claude drafted. GitHub lists Claude among the contributors, because some commit messages name Claude as a co-author of that commit. This listing does not make Claude an author of the study.
 
 ## License
 
