@@ -1,4 +1,4 @@
-# Study 1: Power analysis
+# Power analysis
 
 
 **Contents**
@@ -9,49 +9,54 @@
 4.  [Effect sizes](#effect-sizes)
 5.  [Simulation of MC1 to MC3 and H1 to
     H3](#simulation-of-mc1-to-mc3-and-h1-to-h3)
-6.  [Simulation of H4](#simulation-of-h4)
-7.  [Results](#results)
-8.  [Assumptions](#assumptions)
-9.  [Software](#software)
+6.  [Results](#results)
+7.  [Assumptions](#assumptions)
+8.  [Software](#software)
+9.  [References](#references)
 
 # Purpose
 
-This report shows how we determined the sample size of Study 1. We
-estimated the power of the three manipulation checks (MC1 to MC3) and
-the four hypotheses (H1 to H4) by simulation. Power is the probability
-that a test is supported when the predicted effect is true. Our target
-was a power of at least .90 for every test. Our budget allowed about
-1,000 participants.
+This report shows how we determined the sample size. We estimated the
+power of the three manipulation checks (MC1 to MC3) and the three
+hypotheses (H1 to H3) by simulation. The exploratory analyses (E1 to E3)
+report an estimate and its CI without a decision, so they are not part
+of the power analysis. Power is the probability that a test is supported
+when the predicted effect is true. Our target was a power of at least
+.90 for every test. Our budget allowed about 1,000 participants.
 
 # Design and allocation
 
-Study 1 had four between-subjects conditions. LimeSurvey assigned each
-participant to one condition with probability 1/4 (simple
+The design had four between-subjects conditions. LimeSurvey assigned
+each participant to one condition with probability 1/4 (simple
 randomization), so the size of each condition varied around N / 4.
 
-| Condition | Feedback on the vote | Promise after the guilt and pride ratings |
+| Condition | Guilt manipulation | Promise after the guilt and pride ratings |
 |----|----|----|
-| Control | none | none |
-| Guilt induction only | negative carbon feedback | none |
-| Neutral promise | negative carbon feedback | pictures that leave mood unchanged |
-| Relief promise | negative carbon feedback | pictures that make people feel very good |
+| Neutral control | none | none |
+| Guilt only | negative carbon feedback | none |
+| Guilt and Neutral promise | negative carbon feedback | neutral promise (pictures that leave mood unchanged) |
+| Guilt and Relief promise | negative carbon feedback | relief promise (pictures that make people feel very good) |
 
 # Tests and decision rules
 
-Each manipulation check and each of H1 to H3 compared two conditions. H4
-used all participants. Each test was judged by the position of its 95%
-confidence interval (CI) relative to zero and to the smallest effect
-size of interest (SESOI). The CIs were not corrected for multiple tests.
+Each manipulation check and each of H1 to H3 compared two conditions of
+about 250 participants each. Each test combined two one-sided tests on
+the 95% confidence interval (CI) of the effect, a significance test
+against zero and an inferiority test against the smallest effect size of
+interest (SESOI; Lakens et al., 2018). Each one-sided test therefore had
+an alpha level of .025. For MC1, MC2, H1, and H2, a CI that lies wholly between zero and the SESOI
+shows an effect smaller than the SESOI, so the test is not supported.
+Every other result is inconclusive. The CIs were not corrected for
+multiple tests.
 
-| Test | Prediction | Comparison | Supported if |
-|----|----|----|----|
-| MC1 | The guilt induction raises experienced guilt. | guilt induction only vs. control | CI above 0 and upper limit above SESOI |
-| MC2 | After the guilt induction, the relief promise raises anticipated mood. | relief promise vs. guilt induction only | CI above 0 and upper limit above SESOI |
-| MC3 | After the guilt induction, the neutral promise does not raise anticipated mood. | neutral promise vs. guilt induction only | upper limit below SESOI |
-| H1 | The guilt induction raises mood repair motivation. | guilt induction only vs. control | CI above 0 and upper limit above SESOI |
-| H2 | After the guilt induction, the relief promise lowers mood repair motivation. | relief promise vs. guilt induction only | CI below 0 and lower limit below −SESOI |
-| H3 | After the guilt induction, the neutral promise does not lower mood repair motivation. | neutral promise vs. guilt induction only | lower limit above −SESOI |
-| H4 | Environmental self-identity strengthens the effect of the guilt induction on experienced guilt. | all four conditions | CI above 0 and upper limit above SESOI |
+| Test | Prediction | Comparison | Supported if | Not supported if |
+|----|----|----|----|----|
+| MC1 | The guilt manipulation raises experienced guilt. | Guilt only vs. Neutral control | whole CI above 0 | whole CI below SESOI |
+| MC2 | After the guilt manipulation, the relief promise raises anticipated mood. | Guilt and Relief promise vs. Guilt only | whole CI above 0 | whole CI below SESOI |
+| MC3 | After the guilt manipulation, the neutral promise does not raise anticipated mood. | Guilt and Neutral promise vs. Guilt only | whole CI below SESOI | whole CI above SESOI |
+| H1 | The guilt manipulation raises mood repair motivation. | Guilt only vs. Neutral control | whole CI above 0 | whole CI below SESOI |
+| H2 | After the guilt manipulation, the relief promise lowers mood repair motivation. | Guilt and Relief promise vs. Guilt only | whole CI below 0 | whole CI above −SESOI |
+| H3 | After the guilt manipulation, the neutral promise does not lower mood repair motivation. | Guilt and Neutral promise vs. Guilt only | whole CI above −SESOI | whole CI below −SESOI |
 
 # Effect sizes
 
@@ -59,32 +64,30 @@ Every effect is a Cohen’s *d*, the raw effect divided by the standard
 deviation (SD) of the outcome pooled within the four conditions. The
 analysis report computes *d* in the same way.
 
-**MC1 to MC3 and H1 to H3.** The SESOI was *d* = 0.30. No earlier study
-measured mood repair motivation after this guilt induction, so no prior
-estimate existed for H1 to H3. We therefore set the SESOI to the
-smallest effect that our budget of about 1,000 participants detects with
-a power of at least .90. We simulated every test with its true effect
-exactly at the SESOI. This is conservative for MC1, because our
-reanalysis of Hurst and Sintov (2022, Study 2) found a much larger
-effect of the guilt induction on experienced guilt, *d* = 1.30.
-
-**H4.** H4 tests the interaction of the guilt induction with
-environmental self-identity (EID). The interaction *b* is the change in
-the effect of the guilt induction, in *d*, per SD of EID. Our reanalysis
-of Hurst and Sintov (2022, Study 2) found *b* = 0.34, 95% CI \[0.15,
-0.54\]. The SESOI was *b* = 0.22, the smallest interaction that 1,000
-participants detect with a power of at least .90, the same rule as for
-H1 to H3.
+**MC1 to MC3 and H1 to H3.** No earlier study measured mood repair
+motivation after this guilt manipulation, so no prior estimate existed
+for H1 to H3. We therefore set a resource-based SESOI. Our budget
+allowed about 1,000 participants, so each test compared two conditions
+of about 250 participants. We set the SESOI at *d* = 0.30, a round value
+that two conditions of 250 participants detect with a power of at least
+.90. We simulated every test with its true effect exactly at the SESOI.
+This is conservative for MC1, because our reanalysis of Hurst and Sintov
+(2022, Study 2) found a much larger effect of the guilt manipulation on
+experienced guilt, *d* = 1.30.
 
 <details class="code-fold">
 <summary>Show the code</summary>
 
 ``` r
+invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))   # prints Greek letters such as beta correctly
 library(knitr)
+library(ggplot2)
+theme_set(theme_minimal(base_size = 12) +
+            theme(text = element_text(colour = "black"), axis.text = element_text(colour = "black"),
+                  panel.grid.minor = element_blank()))
 n_sims   <- 5000                            # simulated studies per setting
 n_tot    <- c(800, 900, 1000, 1100, 1200)   # total N compared (chosen: 1,000)
 sesoi    <- 0.30                            # SESOI of MC1 to MC3 and H1 to H3 (d)
-sesoi_h4 <- 0.22                            # SESOI of H4 (b)
 rerun    <- FALSE                           # TRUE = simulate again (about one minute); FALSE = read the saved results
 
 # Folder of this report: files are read from and written to it,
@@ -103,7 +106,7 @@ and mood repair motivation from normal distributions with an SD of 1 in
 every condition. The condition means followed the predicted pattern at
 the SESOI.
 
-| Outcome | Control | Guilt induction only | Neutral promise | Relief promise |
+| Outcome | Neutral control | Guilt only | Guilt and Neutral promise | Guilt and Relief promise |
 |----|----|----|----|----|
 | Experienced guilt | 0 | +0.30 | +0.30 | +0.30 |
 | Mood repair motivation | 0 | +0.30 | +0.30 | 0 |
@@ -126,9 +129,16 @@ other, which does not change the power of any single test.
 <summary>Show the code</summary>
 
 ``` r
-# Conditions: 1 control, 2 guilt induction only, 3 neutral promise, 4 relief promise
+# Conditions: 1 Neutral control, 2 Guilt only, 3 Guilt and Neutral promise, 4 Guilt and Relief promise
 # 95% CI of the difference "condition a minus condition b" (equal-variance t test)
 ci <- function(y, cond, a, b) t.test(y[cond == a], y[cond == b], var.equal = TRUE)$conf.int
+
+# Supported (TRUE) or not (FALSE), for each kind of prediction.
+# For MC1, MC2, H1 and H2 (raises, lowers), a CI wholly between 0 and the SESOI counts as "not supported", so it is excluded from "supported".
+raises     <- function(ci, s) ci[1] > 0 & !(ci[2] < s)    # whole CI above 0
+lowers     <- function(ci, s) ci[2] < 0 & !(ci[1] > -s)   # whole CI below 0
+not_raise  <- function(ci, s) ci[2] < s                   # whole CI below the SESOI
+not_lower  <- function(ci, s) ci[1] > -s                  # whole CI above -SESOI
 
 # One simulated study: TRUE = supported, for each of the six tests
 one_study <- function(N, s) {
@@ -136,14 +146,12 @@ one_study <- function(N, s) {
   guilt <- c(0, s, s, s)[cond] + rnorm(N)   # experienced guilt
   motiv <- c(0, s, s, 0)[cond] + rnorm(N)   # mood repair motivation
   mood  <- c(0, 0, 0, s)[cond] + rnorm(N)   # anticipated mood
-  mc1 <- ci(guilt, cond, 2, 1); mc2 <- ci(mood, cond, 4, 2); mc3 <- ci(mood, cond, 3, 2)
-  h1  <- ci(motiv, cond, 2, 1); h2  <- ci(motiv, cond, 4, 2); h3  <- ci(motiv, cond, 3, 2)
-  c(MC1 = mc1[1] > 0 & mc1[2] > s,   # raises
-    MC2 = mc2[1] > 0 & mc2[2] > s,   # raises
-    MC3 = mc3[2] < s,                # does not raise
-    H1  = h1[1] > 0 & h1[2] > s,     # raises
-    H2  = h2[2] < 0 & h2[1] < -s,    # lowers
-    H3  = h3[1] > -s)                # does not lower
+  c(MC1 = raises(ci(guilt, cond, 2, 1), s),
+    MC2 = raises(ci(mood, cond, 4, 2), s),
+    MC3 = not_raise(ci(mood, cond, 3, 2), s),
+    H1  = raises(ci(motiv, cond, 2, 1), s),
+    H2  = lowers(ci(motiv, cond, 4, 2), s),
+    H3  = not_lower(ci(motiv, cond, 3, 2), s))
 }
 
 # Power = share of simulated studies in which each test is supported
@@ -158,69 +166,6 @@ if (rerun || !file.exists(file_main)) {
   write.csv(do.call(rbind, lapply(n_tot, power_at)), file_main, row.names = FALSE)
 }
 power <- read.csv(file_main)
-```
-
-</details>
-
-# Simulation of H4
-
-**Data.** The simulation used the values of Hurst and Sintov (2022,
-Study 2) for control and experienced negative feedback, on the raw 1 to
-5 scale of experienced guilt. EID was normal and independent of the
-condition. The unequal residual SDs of the two groups were kept. In the
-four conditions of Study 1, about 75% of the participants received the
-guilt induction, and these values give an expected *b* of 0.31.
-
-| Group           | Mean guilt | Slope on EID (per SD) | Residual SD |
-|-----------------|------------|-----------------------|-------------|
-| Control         | 1.45       | 0.01                  | 0.75        |
-| Guilt induction | 2.77       | 0.36                  | 1.17        |
-
-**Analysis.** Each simulated study divided experienced guilt by its SD
-pooled within the four conditions, z-scored EID, and regressed guilt on
-the guilt induction (three conditions = 1, control = 0), EID and their
-interaction. It applied the decision rule of H4 to the 95% CI of the
-interaction. We simulated three true effects: the expected interaction,
-an interaction exactly at the SESOI, and no interaction.
-
-<details class="code-fold">
-<summary>Show the code</summary>
-
-``` r
-mu0 <- 1.45; diff <- 1.32               # control mean and raw effect of the induction
-sd0 <- 0.75; sd1 <- 1.17                # residual SD, control and induced
-s0  <- 0.01; s1  <- 0.36                # slope of guilt on EID (per SD), control and induced
-
-# True b for an induced slope s (pooled within-group SD with 25% control and 75% induced)
-b_true    <- function(s) (s - s0) / sqrt(0.25 * (s0^2 + sd0^2) + 0.75 * (s^2 + sd1^2))
-slope_for <- function(b) uniroot(function(s) b_true(s) - b, c(0, 3))$root
-
-# One simulated study: decision for H4
-h4_study <- function(s, N = 1000) {
-  cond  <- sample(1:4, N, replace = TRUE)
-  ind   <- as.numeric(cond >= 2)                      # guilt induction (conditions 2 to 4)
-  eid   <- rnorm(N)
-  guilt <- mu0 + diff * ind + ifelse(ind == 1, s, s0) * eid +
-           rnorm(N, 0, ifelse(ind == 1, sd1, sd0))
-  y  <- guilt / sigma(lm(guilt ~ factor(cond)))       # divided by the pooled within-group SD
-  ez <- as.numeric(scale(eid))
-  ci <- confint(lm(y ~ ind * ez))["ind:ez", ]
-  if (ci[1] > 0 & ci[2] > sesoi_h4) "supported" else if (ci[2] < sesoi_h4) "not supported" else "inconclusive"
-}
-
-file_h4 <- file.path(here, "study1_power_h4_results.csv")
-if (rerun || !file.exists(file_h4)) {
-  set.seed(4)
-  scen <- c(expected = s1, SESOI = slope_for(sesoi_h4), none = s0)
-  h4 <- do.call(rbind, lapply(names(scen), function(k) {
-    out <- factor(replicate(n_sims, h4_study(scen[[k]])),
-                  levels = c("supported", "not supported", "inconclusive"))
-    data.frame(effect = k, b = b_true(scen[[k]]), t(as.vector(table(out)) / n_sims))
-  }))
-  names(h4)[3:5] <- c("supported", "not_supported", "inconclusive")
-  write.csv(h4, file_h4, row.names = FALSE)
-}
-h4 <- read.csv(file_h4)
 ```
 
 </details>
@@ -253,21 +198,27 @@ total N (5,000 simulated studies per row)
 <summary>Show the code</summary>
 
 ``` r
-kable(h4, digits = 2,
-      col.names = c("True effect", "True b", "Supported", "Not supported", "Inconclusive"),
-      caption = "Table 2. Decisions for H4 at N = 1,000 and SESOI b = 0.22 (5,000 simulated studies per row)")
+tests <- c("MC1", "MC2", "MC3", "H1", "H2", "H3")
+long <- do.call(rbind, lapply(tests, function(t) data.frame(N = power$N, test = t, power = power[[t]])))
+long$test <- factor(long$test, levels = tests)
+ggplot(long, aes(N, power, colour = test)) +
+  geom_hline(yintercept = 0.90, linetype = "dashed", colour = "grey40") +
+  geom_hline(yintercept = 0.80, linetype = "dotted", colour = "grey40") +
+  geom_vline(xintercept = 1000, colour = "grey70") +
+  geom_line(linewidth = 0.8) + geom_point(size = 2) +
+  scale_colour_manual(values = c(MC1 = "#6B4226", MC2 = "#7D4E6D", MC3 = "#E07B39",
+                                 H1 = "#B7472A", H2 = "#708238", H3 = "#D4A017")) +
+  scale_x_continuous(breaks = n_tot, labels = format(n_tot, big.mark = ",")) +
+  scale_y_continuous(limits = c(0.5, 1), breaks = seq(0.5, 1, 0.1)) +
+  labs(x = "Total N", y = "Power", colour = NULL)
 ```
 
 </details>
 
-| True effect | True b | Supported | Not supported | Inconclusive |
-|:------------|-------:|----------:|--------------:|-------------:|
-| expected    |   0.31 |      1.00 |          0.00 |         0.00 |
-| SESOI       |   0.22 |      0.92 |          0.01 |         0.07 |
-| none        |   0.00 |      0.01 |          0.90 |         0.09 |
-
-Table 2. Decisions for H4 at N = 1,000 and SESOI b = 0.22 (5,000
-simulated studies per row)
+![Figure 1. Power of MC1 to MC3 and H1 to H3 at the SESOI, d = 0.30, by
+total N. Dashed line = .90, dotted line = .80, grey vertical line = the
+planned N of
+1,000](study1_power_files/figure-commonmark/power-plot-1.png)
 
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -280,27 +231,22 @@ f <- function(x) sub("^0", "", sprintf("%.2f", x))
 </details>
 
 A simulation-based power analysis with 5,000 simulated studies per
-setting showed that a total sample of N = 1,000 gave a power of at least
-.92 for each manipulation check and each of H1 to H3 at the SESOI of *d*
-= 0.30 (Table 1). With 900 participants, the lowest power was .88. H2
-and H3 were both supported in .84 of the studies at N = 1,000. This
-joint power is lower than each power alone, because the two tests share
-the guilt induction only condition.
-
-For H4, N = 1,000 gave a power of .92 at the SESOI of *b* = 0.22 and of
-1.00 at the expected interaction of *b* = 0.31 (Table 2). Without an
-interaction, H4 was correctly not supported in .90 of the studies and
-wrongly supported in .01.
+setting showed that a total sample of N = 1,000, about 250 participants
+per condition, gave a power of at least .92 for each manipulation check
+and each of H1 to H3 at the SESOI of *d* = 0.30 (Table 1). With 900
+participants, the lowest power was .88. H2 and H3 were both supported in
+.84 of the studies at N = 1,000. This joint power is lower than each
+power alone, because the two tests share the Guilt only condition.
 
 We therefore planned a sample of 1,000 participants.
 
 # Assumptions
 
 The simulations assumed normal outcomes. MC1 to MC3 and H1 to H3 assumed
-the same SD in every condition. H4 kept the unequal SDs of Hurst and
-Sintov. The simulations assumed no exclusions. The analysis excludes
-only incomplete responses and second responses from the same Prolific
-ID, so the final sample may be slightly smaller than 1,000.
+the same SD in every condition. The simulations assumed no exclusions.
+The analysis excludes only incomplete responses and second responses
+from the same Prolific ID, so the final sample may be slightly smaller
+than 1,000.
 
 # Software
 
@@ -308,33 +254,33 @@ ID, so the final sample may be slightly smaller than 1,000.
 <summary>Show the code</summary>
 
 ``` r
-sessionInfo()
+cat(R.version.string, "\n")
 ```
 
 </details>
 
-    R version 4.5.2 (2025-10-31)
-    Platform: aarch64-apple-darwin20
-    Running under: macOS Sequoia 15.3.2
+    R version 4.5.2 (2025-10-31) 
 
-    Matrix products: default
-    BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
-    LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
+<details class="code-fold">
+<summary>Show the code</summary>
 
-    locale:
-    [1] C
+``` r
+for (p in c("knitr", "ggplot2")) cat(p, as.character(packageVersion(p)), "\n")
+```
 
-    time zone: Europe/Prague
-    tzcode source: internal
+</details>
 
-    attached base packages:
-    [1] stats     graphics  grDevices utils     datasets  methods   base     
+    knitr 1.51 
+    ggplot2 4.0.3 
 
-    other attached packages:
-    [1] knitr_1.51
+# References
 
-    loaded via a namespace (and not attached):
-     [1] compiler_4.5.2  fastmap_1.2.0   cli_3.6.6       tools_4.5.2    
-     [5] htmltools_0.5.9 otel_0.2.0      yaml_2.3.12     rmarkdown_2.30 
-     [9] jsonlite_2.0.0  xfun_0.56       digest_0.6.39   rlang_1.2.0    
-    [13] evaluate_1.0.5 
+Hurst, K. F., & Sintov, N. D. (2022). Guilt consistently motivates
+pro-environmental outcomes while pride depends on context. *Journal of
+Environmental Psychology, 80*, Article 101776.
+https://doi.org/10.1016/j.jenvp.2022.101776
+
+Lakens, D., Scheel, A. M., & Isager, P. M. (2018). Equivalence testing
+for psychological research: A tutorial. *Advances in Methods and
+Practices in Psychological Science, 1*(2), 259–269.
+https://doi.org/10.1177/2515245918770963

@@ -1,7 +1,10 @@
 # figure_flow.R
-# Study 1 flow: the four conditions side by side (base R grid, no extra packages).
-# Figure 1 of the Study 1 manuscript. Run from any folder: Rscript figure_flow.R
+# Flow of the survey: the four conditions side by side, one column per condition (base R grid, no extra packages).
+# Figure 1 of the manuscript. Run from any folder: Rscript figure_flow.R
 # The figure is saved as figure_flow.png next to this script.
+# Style: plain boxes and arrows. An arrow that passes a row marks a step that the condition did not include.
+# A light gray band with a dashed border marks the steps replicated from Hurst and Sintov (2022, Study 2),
+# from consent to the experienced guilt and pride ratings. A key at the bottom explains the band (APA 7: legend inside the figure).
 library(grid)
 
 file_arg <- gsub("~+~", " ", sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)), fixed = TRUE)
@@ -11,61 +14,59 @@ script_dir <- tryCatch({
   else dirname(rstudioapi::getSourceEditorContext()$path)              # run in RStudio
 }, error = function(e) getwd())
 out <- file.path(script_dir, "figure_flow.png")
-png(out, width = 8, height = 8, units = "in", res = 200)
+
+# Column headings = the four conditions
+heads <- c("Neutral control", "Guilt only", "Guilt and\nNeutral promise", "Guilt and\nRelief promise")
+
+# One row per survey step, one entry per condition (NA = the condition did not include the step)
+all4 <- function(s) rep(s, 4)
+steps <- list(
+  all4("Consent, demographics,\nand bot check"),
+  all4("Environmental self-identity\nand filler task"),
+  all4("Mission statements\nand vote"),
+  c(NA, "Guilt manipulation", "Guilt manipulation", "Guilt manipulation"),
+  all4("Experienced guilt\nand pride"),
+  c(NA, NA, "Neutral promise", "Relief promise"),
+  all4("Mood repair motivation"),
+  all4("Anticipated mood"),
+  all4("Feedback perception"),
+  c(NA, NA, "Choice of the most\nneutral of four pictures", "Choice of the most\npleasant of four pictures"),
+  all4("Debriefing")
+)
+
+x <- c(0.125, 0.375, 0.625, 0.875)                          # column centres
+w <- 0.215; h <- 0.052                                      # box width and height
+y <- seq(0.855, 0.105, length.out = length(steps))          # row centres, top to bottom (room for the key below)
+rep_rows <- 1:5                                             # replicated steps: consent to experienced guilt and pride
+
+png(out, width = 11, height = 13, units = "in", res = 300)
 grid.newpage()
 
-x  <- c(0.14, 0.38, 0.62, 0.86)            # column centres, conditions 1-4
-w  <- 0.21; h <- 0.050                     # box size
-rows <- seq(0.86, 0.10, length.out = 11)   # 11 row positions, top to bottom
+# Gray band behind the replicated steps, drawn first so the boxes and arrows sit on top
+pad <- 0.009
+band_top <- y[min(rep_rows)] + h / 2 + pad; band_bot <- y[max(rep_rows)] - h / 2 - pad
+grid.rect(0.5, (band_top + band_bot) / 2, 0.985, band_top - band_bot,
+          gp = gpar(fill = "gray88", col = "black", lwd = 1.2, lty = "dashed"))
 
-box <- function(xc, row, label, shade = FALSE, width = w, empty = FALSE) {
-  if (empty) {
-    grid.roundrect(xc, rows[row], width, h, r = unit(0.25, "snpc"),
-                   gp = gpar(lwd = 0.8, lty = 2, col = "grey60", fill = NA))
-    grid.text(label, xc, rows[row], gp = gpar(fontsize = 8.5, col = "grey45"))
-  } else {
-    grid.roundrect(xc, rows[row], width, h, r = unit(0.25, "snpc"),
-                   gp = gpar(lwd = 1.2, fill = if (shade) "grey85" else "white"))
-    grid.text(label, xc, rows[row], gp = gpar(fontsize = 9))
+# Key: a small copy of the band and its meaning
+grid.rect(0.215, 0.035, 0.045, 0.022, gp = gpar(fill = "gray88", col = "black", lwd = 1.2, lty = "dashed"))
+grid.text("Procedure replicated from Hurst and Sintov (2022, Study 2)", 0.25, 0.035,
+          just = "left", gp = gpar(fontsize = 12.5))
+
+for (i in 1:4) grid.text(heads[i], x[i], 0.955, gp = gpar(fontsize = 15, fontface = "bold", lineheight = 1))
+
+for (col in 1:4) {
+  rows <- which(!is.na(sapply(steps, `[`, col)))           # steps this condition included
+  for (r in rows) {
+    grid.rect(x[col], y[r], w, h, gp = gpar(lwd = 1.6, fill = "white"))
+    grid.text(steps[[r]][col], x[col], y[r], gp = gpar(fontsize = 12.5, lineheight = 1))
+  }
+  for (k in seq_along(rows)[-1]) {                          # arrow from each box to the next box of the column
+    grid.lines(x[col], c(y[rows[k - 1]] - h / 2, y[rows[k]] + h / 2),
+               arrow = arrow(angle = 20, length = unit(0.13, "in"), type = "closed"),
+               gp = gpar(lwd = 1.6, fill = "black"))
   }
 }
-span <- function(from, to) c(mean(x[c(from, to)]), x[to] - x[from] + w)   # centre and width over columns
-full <- function(row, label, shade = FALSE) box(0.5, row, label, shade, width = 0.93)
-txt  <- function(xc, y, s, bold = FALSE, size = 10, just = "centre", col = "black")
-  grid.text(s, xc, y, just = just,
-            gp = gpar(fontsize = size, col = col, fontface = if (bold) "bold" else "plain"))
-
-# Column headings
-heads <- c("Control", "Guilt manipulation\nonly", "Neutral promise", "Relief promise")
-for (i in 1:4) txt(x[i], 0.945, heads[i], bold = TRUE, size = 9.5)
-
-# Rows shared by all conditions
-full(1, "Consent, demographics, and bot check (after the gender question)")
-full(2, "Environmental self-identity and filler task")
-full(3, "Mission statements and vote")
-full(5, "Experienced guilt and pride")
-full(7, "Anticipated mood (manipulation check)")
-full(8, "Mood repair motivation (outcome)", shade = TRUE)
-full(9, "Feedback perception")
-full(11, "Debriefing")
-
-# Row 4: feedback
-box(x[1], 4, "No feedback", empty = TRUE)
-s <- span(2, 4); box(s[1], 4, "Guilt manipulation (negative carbon feedback, 20 s minimum)", width = s[2])
-
-# Row 6: promise
-s <- span(1, 2); box(s[1], 6, "No promise", width = s[2], empty = TRUE)
-box(x[3], 6, "Neutral pictures promised\n(10 s minimum)")
-box(x[4], 6, "Pleasant pictures promised\n(10 s minimum)")
-
-# Row 10: picture task (last task of the study)
-s <- span(1, 2); box(s[1], 10, "No pictures", width = s[2], empty = TRUE)
-box(x[3], 10, "Choice of the most\nneutral of 4 pictures")
-box(x[4], 10, "Choice of the most\npleasant of 4 pictures")
-
-# Legend
-txt(0.035, 0.035, "Shaded = outcome. Dashed = nothing shown. About 250 per condition.\nThe control and guilt manipulation only conditions follow Hurst and Sintov (2022, Study 2) up to the guilt and pride ratings.",
-    size = 7.5, just = "left", col = "grey30")
 
 dev.off()
 cat("Saved", out, "\n")

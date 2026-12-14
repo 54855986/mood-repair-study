@@ -6,7 +6,6 @@
 .Rproj.user/
 Rplots.pdf
 # Quarto
-*_files/
 .quarto/
 # PROCESS for R may not be redistributed
 process.R

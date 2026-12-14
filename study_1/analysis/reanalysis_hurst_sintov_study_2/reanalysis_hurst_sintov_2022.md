@@ -11,8 +11,7 @@
     Sintov](#reproduction-of-table-4-of-hurst-and-sintov)
 6.  [Control vs. experienced negative
     feedback](#control-vs-experienced-negative-feedback)
-7.  [Effects used in the Study 1 power
-    analysis](#effects-used-in-the-study-1-power-analysis)
+7.  [Prior effect sizes](#prior-effect-sizes)
 8.  [Saved results](#saved-results)
 9.  [Software](#software)
 
@@ -24,7 +23,7 @@ of their data reproduces their published mediation results (their Table
 4, p. 9). The second aim is to estimate the effects of experienced
 negative feedback, the guilt manipulation that our studies use, compared
 with the control condition. The third aim is to compute the two prior
-effect sizes that the Study 1 power analysis (`study1_power.md`) uses.
+effect sizes that Table 1 of our manuscript reports for MC1 and E3.
 
 # Data
 
@@ -46,13 +45,14 @@ Readers set `process_file` to the location of `process.R`.
 <summary>Show the code</summary>
 
 ``` r
+invisible(Sys.setlocale("LC_CTYPE", "en_US.UTF-8"))   # prints Greek letters such as beta correctly
 library(knitr)
 library(effectsize)
 
 # Location of the raw data of Hurst and Sintov and of PROCESS for R, relative to this report.
 # Neither file is public. Change both paths to where the files are saved.
-data_file    <- "../study_2/reanalysis/Hurst_and_Sintov_2022/original_materials/Raw data.csv"
-process_file <- "../study_2/PROCESS/process.R"
+data_file    <- "../../../05_analysis/study_2/reanalysis/Hurst_and_Sintov_2022/original_materials/Raw data.csv"
+process_file <- "../../../05_analysis/study_2/PROCESS/process.R"
 
 # Folder of this report: files are read from and written to it,
 # whether the report is rendered or its chunks are run in the console
@@ -87,7 +87,7 @@ source(file.path(here, process_file))
 ``` r
 f2  <- function(x) sprintf("%.2f", x)
 ci  <- function(est, lo, hi) sprintf("%s [%s, %s]", f2(est), f2(lo), f2(hi))
-apa <- function(est, lo, hi, sym = "d") sprintf("*%s* = %s, 95%% CI [%s, %s]", sym, f2(est), f2(lo), f2(hi))
+apa <- function(est, lo, hi, sym = "*d*") sprintf("%s = %s, 95%% CI [%s, %s]", sym, f2(est), f2(lo), f2(hi))
 ```
 
 </details>
@@ -285,19 +285,19 @@ guilt on donation. The indirect effect through experienced guilt was
 positive, *ab* = 0.53, 95% CI \[0.21, 0.91\] in log-odds. The indirect
 effect and the total effect therefore pointed in opposite directions.
 
-# Effects used in the Study 1 power analysis
+# Prior effect sizes
 
-The Study 1 power analysis uses two prior effect sizes from these data.
-Both use the scale of the Study 1 analysis. Experienced guilt was
-divided by its standard deviation pooled within the two conditions, so
-that each coefficient is a Cohen’s *d*. Environmental self-identity
-(EID) was z-scored. Both models had no covariates, as in the Study 1
-models of MC1 and H4.
+Table 1 of our manuscript reports two prior effect sizes from these
+data, one for MC1 and one for E3. Both use the scale of our analysis.
+Experienced guilt was divided by its standard deviation pooled within
+the two conditions, so that each coefficient is a Cohen’s *d*.
+Environmental self-identity (EID) was z-scored. Both models had no
+covariates, as in our models of MC1 and E3.
 
 - **MC1.** The effect of experienced negative feedback on experienced
   guilt.
-- **H4.** The interaction of experienced negative feedback with EID on
-  experienced guilt. The coefficient *b* is the change in the effect of
+- **E3.** The interaction of experienced negative feedback with EID on
+  experienced guilt. The coefficient β is the change in the effect of
   the feedback, in *d*, per SD of EID.
 
 <details class="code-fold">
@@ -307,16 +307,16 @@ models of MC1 and H4.
 two$guilt_d <- two$guilt / sigma(lm(guilt ~ factor(feedback), data = two))   # pooled within-group SD
 two$eid_zs  <- as.numeric(scale(two$eid))
 m_mc1 <- lm(guilt_d ~ feedback, data = two)
-m_h4  <- lm(guilt_d ~ feedback * eid_zs, data = two)
+m_e3  <- lm(guilt_d ~ feedback * eid_zs, data = two)
 priors <- data.frame(
-  Test = c("MC1", "H4"),
+  Test = c("MC1", "E3"),
   Effect = c("Experienced negative feedback on experienced guilt (d)",
-             "Experienced negative feedback x EID on experienced guilt (b)"),
-  est = c(coef(m_mc1)[["feedback"]], coef(m_h4)[["feedback:eid_zs"]]),
-  lo  = c(confint(m_mc1)["feedback", 1], confint(m_h4)["feedback:eid_zs", 1]),
-  hi  = c(confint(m_mc1)["feedback", 2], confint(m_h4)["feedback:eid_zs", 2]))
+             "Experienced negative feedback x EID on experienced guilt (β)"),
+  est = c(coef(m_mc1)[["feedback"]], coef(m_e3)[["feedback:eid_zs"]]),
+  lo  = c(confint(m_mc1)["feedback", 1], confint(m_e3)["feedback:eid_zs", 1]),
+  hi  = c(confint(m_mc1)["feedback", 2], confint(m_e3)["feedback:eid_zs", 2]))
 kable(data.frame(priors[, 1:2], `Estimate [95% CI]` = ci(priors$est, priors$lo, priors$hi), check.names = FALSE),
-      caption = sprintf("Table 4. Prior effect sizes for Study 1, N = %d, no covariates", nrow(two)))
+      caption = sprintf("Table 4. Prior effect sizes, N = %d, no covariates", nrow(two)))
 ```
 
 </details>
@@ -324,9 +324,9 @@ kable(data.frame(priors[, 1:2], `Estimate [95% CI]` = ci(priors$est, priors$lo, 
 | Test | Effect | Estimate \[95% CI\] |
 |:---|:---|:---|
 | MC1 | Experienced negative feedback on experienced guilt (d) | 1.30 \[1.10, 1.50\] |
-| H4 | Experienced negative feedback x EID on experienced guilt (b) | 0.34 \[0.15, 0.54\] |
+| E3 | Experienced negative feedback x EID on experienced guilt (β) | 0.34 \[0.15, 0.54\] |
 
-Table 4. Prior effect sizes for Study 1, N = 388, no covariates
+Table 4. Prior effect sizes, N = 388, no covariates
 
 **MC1.** Experienced negative feedback raised experienced guilt by *d* =
 1.30, 95% CI \[1.10, 1.50\]. This value is larger than the value in
@@ -335,8 +335,8 @@ Table 3 because the two tables use different standard deviations. Table
 includes the difference between the conditions. Table 4 divides by the
 standard deviation within the conditions.
 
-**H4.** Per SD of EID, the effect of experienced negative feedback on
-experienced guilt changed by *b* = 0.34, 95% CI \[0.15, 0.54\].
+**E3.** Per SD of EID, the effect of experienced negative feedback on
+experienced guilt changed by β = 0.34, 95% CI \[0.15, 0.54\].
 Participants with a stronger environmental self-identity reacted to the
 feedback with more experienced guilt.
 
@@ -348,8 +348,8 @@ feedback with more experienced guilt.
 ``` r
 out <- rbind(data.frame(Section = "Two conditions", Effect = res_two$Effect, Scale = res_two$Scale,
                         estimate = res_two$est, ci_low = res_two$lo, ci_high = res_two$hi),
-             data.frame(Section = "Study 1 priors", Effect = priors$Effect,
-                        Scale = c("d", "b"), estimate = priors$est, ci_low = priors$lo, ci_high = priors$hi))
+             data.frame(Section = "Priors", Effect = priors$Effect,
+                        Scale = c("d", "beta"), estimate = priors$est, ci_low = priors$lo, ci_high = priors$hi))
 out[, 4:6] <- round(out[, 4:6], 2)
 write.csv(out, file.path(here, "reanalysis_results.csv"), row.names = FALSE)
 ```
