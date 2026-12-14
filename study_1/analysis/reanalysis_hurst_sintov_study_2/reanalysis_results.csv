@@ -1,7 +1,0 @@
-"Section","Effect","Scale","estimate","ci_low","ci_high"
-"Two conditions","Experienced negative feedback on experienced guilt","d",1.1,0.93,1.26
-"Two conditions","Experienced negative feedback on donation","d",-0.27,-0.51,-0.02
-"Two conditions","Experienced guilt on donation (adjusted for feedback and pride)","d",0.27,0.11,0.43
-"Two conditions","Indirect effect of experienced negative feedback on donation through experienced guilt","log-odds",0.53,0.21,0.91
-"Priors","Experienced negative feedback on experienced guilt (d)","d",1.3,1.1,1.5
-"Priors","Experienced negative feedback x EID on experienced guilt (β)","beta",0.34,0.15,0.54

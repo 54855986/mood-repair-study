@@ -1,6 +1,6 @@
 # Codebook
 
-The data file is the LimeSurvey export, with question codes as column names and answer codes as values. The analysis script renames subquestion columns such as `Q9[EID1]` to `Q9_EID1`, the form used below.
+The data file is the LimeSurvey export, a CSV file with question codes as column names and answer codes as values. The export must contain answer codes, not answer texts. The analysis script is `study1_analysis.qmd`. Its import step reads the export, renames subquestion columns such as `Q9[EID1]` to `Q9_EID1` (the form used below), and builds the variables of Part 2. Its preparation step consists of the import step and the two exclusions of Part 3.
 
 ## Part 1. Columns in the export
 
@@ -12,7 +12,7 @@ The data file is the LimeSurvey export, with question codes as column names and 
 | `submitdate` | Date and time of submission | Not analyzed |
 | Other system columns (for example `lastpage`, `startlanguage`, `seed`) | Set by LimeSurvey | Not analyzed |
 
-### Random assignment (hidden equation, set once per participant)
+### Random assignment (computed by LimeSurvey once per participant and not shown to participants)
 
 | Column | Content | Values |
 |---|---|---|
@@ -25,8 +25,8 @@ The data file is the LimeSurvey export, with question codes as column names and 
 | `Q1` | Please enter your Prolific ID | Text. Used only to find second responses from the same Prolific ID (Part 3). The preparation step deletes it right after that exclusion, before the analyses |
 | `Q2` | What is your gender? | 1 = man, 2 = woman, `-oth-` = other |
 | `Q2_other` | Gender, other (text) | Text. Not analyzed |
-| `Q3` | Tyler fell and broke his leg. What did Tyler break? (bot check) | Text. Passed if the answer contains the word "leg" or "legs" (any case) |
-| `Q4` | Which year were you born? | `AO01` = 2008, `AO02` = 2007, … `AO82` = 1927. Year of birth = 2009 − code number |
+| `Q3` | Tyler fell and broke his leg. What did Tyler break? (bot check) | Text. Passed if the answer contains the word "leg" or "legs" (any capitalization) |
+| `Q4` | Which year were you born? | `AO01` = 2008, `AO02` = 2007, … `AO82` = 1927. Year of birth = 2009 - code number |
 | `Q5` | Where would you place yourself along the political spectrum? | 1 = extremely conservative, 2 = conservative, 3 = slightly conservative, 4 = moderate/middle of the road, 5 = slightly liberal, 6 = liberal, 7 = extremely liberal |
 | `Q6` | Are you of Hispanic, Latino, or Spanish origin? | 1 = yes, 0 = no. Not analyzed |
 | `Q7` | With which race do you most strongly identify? | 1 = White or Caucasian, 2 = Black or African American, 3 = American Indian, Eskimo, or Aleut, 4 = Asian or Pacific Islander, 5 = Multiracial, `-oth-` = other. Not analyzed |
@@ -41,11 +41,11 @@ The data file is the LimeSurvey export, with question codes as column names and 
 | `Q9_EID2` | I am the type of person who acts in an environmentally-friendly way | same |
 | `Q9_EID3` | Acting environmentally-friendly is an important part of who I am | same |
 
-### Filler task (all participants, five triads in random order)
+### Filler task (all participants, five remote associates triads in random order)
 
 | Column | Triad | Values |
 |---|---|---|
-| `Q10a` to `Q10e` | LOSER/THROAT/SPOT, SHOW/LIFE/ROW, NIGHT/WRIST/STOP, DUCK/FOLD/DOLLAR, DEW/COMB/BEE | Text. Not analyzed |
+| `Q10a` to `Q10e` | LOSER/THROAT/SPOT, SHOW/LIFE/ROW, NIGHT/WRIST/STOP, DUCK/FOLD/DOLLAR, DEW/COMB/BEE | Text, a fourth word that forms a compound word with all three words of the triad, or "UNSURE". Not analyzed |
 
 ### Vote (all participants)
 
@@ -55,7 +55,7 @@ The data file is the LimeSurvey export, with question codes as column names and 
 
 ### Experienced guilt and pride (all participants, items in random order)
 
-The Neutral control condition (`cond1` = 1) answered `Q17` right after the vote. The three conditions with the guilt manipulation (`cond1` = 2, 3 or 4) answered `Q16` right after the feedback. The import step merges the two questions.
+The Neutral control condition (`cond1` = 1) answered `Q17` right after the vote. The three conditions with the guilt manipulation (`cond1` = 2, 3 or 4) answered `Q16` right after the feedback. The import step takes the answers from `Q17` for `cond1` = 1 and from `Q16` for `cond1` = 2, 3 or 4, and stores both in the same variables (Part 2).
 
 | Column | Item | Values |
 |---|---|---|
@@ -115,13 +115,13 @@ The instruction read "Please think about the rest of this survey. How do you exp
 | `eid_1` to `eid_3`, `eid` | `Q9_EID1` to `Q9_EID3` | Environmental self-identity, mean of three items (1 to 7). Covariate. E3 uses it z-scored (`eid_z`) |
 | `guilt_exp_1` to `guilt_exp_3`, `guilt_exp` | `Q17_G1` to `Q17_G3` (Neutral control) or `Q16_G1` to `Q16_G3` (conditions 2 to 4) | Experienced guilt, mean of three items (1 to 5). MC1, E3 |
 | `pride_exp_1` to `pride_exp_3` | `Q17_P1` to `Q17_P3` (Neutral control) or `Q16_P1` to `Q16_P3` (conditions 2 to 4) | Experienced pride items (1 to 5). No score is computed. The items count only for the rule on incomplete responses (Part 3) |
-| `repair_motiv_1` to `repair_motiv_5`, `repair_motiv` | `MoodRepair_1` to `MoodRepair_5` | Mood repair motivation, mean of five items (1 to 7). Items 1 and 3 are reversed first (8 − answer). H1 to H3, E1 |
+| `repair_motiv_1` to `repair_motiv_5`, `repair_motiv` | `MoodRepair_1` to `MoodRepair_5` | Mood repair motivation, mean of five items (1 to 7). Items 1 and 3 are reversed first (8 - answer). H1 to H3, E1 |
 | `antmood_exp_1`, `antmood_exp_2`, `antmood_exp` | `AMC_1`, `AMC_2` | Anticipated mood, mean of two items (1 to 9). MC2, MC3, E2 |
 | `gender` | `Q2` | "man", "woman" or "other". Covariate, entered as two dummy variables (woman, other) with man as the reference category |
-| `age` | `Q4` | Age in years = 2026 − year of birth. 2026 is the year of data collection (`survey_year` in the script). Covariate |
+| `age` | `Q4` | Age in years = 2026 - year of birth. 2026 is the year of data collection (`survey_year` in the script). Covariate |
 | `edu` | `Q8` | Education (1 to 6). Covariate |
 | `pol` | `Q5` | Political orientation (1 = extremely conservative, 7 = extremely liberal). Covariate |
-| `bot_check`, `bot_pass` | `Q3` | Answer to the bot check, and TRUE if the answer contains the word "leg" or "legs" (any case). Used only in the sensitivity analysis S1 |
+| `bot_check`, `bot_pass` | `Q3` | Answer to the bot check, and TRUE if the answer contains the word "leg" or "legs" (any capitalization). Used only in the sensitivity analysis S1 |
 | `feedback_perception` | `Q26` | Feedback perception (1 to 7). The answer 9999 (N/A) becomes a missing value. Manipulation check of the feedback, successful if the mean is below 4 in each of the three conditions with the guilt manipulation |
 
 Each outcome (`guilt_exp`, `antmood_exp`, `repair_motiv`) is divided by its standard deviation pooled within the four conditions (`guilt_exp_d`, `antmood_exp_d`, `repair_motiv_d`). The coefficient of each 0/1 condition variable is therefore a Cohen's *d*.
